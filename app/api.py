@@ -81,6 +81,8 @@ def leave_create():
     body = request.get_json(silent=True) or {}
     try:
         new_id = services.create_leave(get_db(), user["employee_id"], body.get("start_date"), body.get("end_date"))
+    except services.Conflict as exc:
+        return jsonify(error=str(exc)), 409
     except ValueError as exc:
         return jsonify(error=str(exc)), 400
     row = get_db().execute("SELECT * FROM leave_requests WHERE id = ?", (new_id,)).fetchone()
@@ -97,8 +99,10 @@ def leave_decision(leave_id):
         services.decide_leave(get_db(), current_user(), leave_id, body["decision"])
     except LookupError:
         return jsonify(error="Not found"), 404
-    except PermissionError:
-        return jsonify(error="Forbidden"), 403
+    except PermissionError as exc:
+        return jsonify(error=str(exc) or "Forbidden"), 403
+    except services.Conflict as exc:
+        return jsonify(error=str(exc)), 409
     return jsonify(id=leave_id, status=body["decision"])
 
 

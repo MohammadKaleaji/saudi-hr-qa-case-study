@@ -11,8 +11,15 @@ def today():
     return date.fromisoformat(fake) if fake else date.today()
 
 
-def parse_date(value):
-    return datetime.strptime(str(value).strip(), "%Y-%m-%d").date()
+class Conflict(ValueError):
+    """The request is valid but clashes with existing data or state (HTTP 409)."""
+
+
+def parse_date(value, label="Date"):
+    try:
+        return datetime.strptime(str(value).strip(), "%Y-%m-%d").date()
+    except ValueError:
+        raise ValueError(f"{label} must be a valid date (YYYY-MM-DD)") from None
 
 
 # ---------------------------------------------------------------- permissions
@@ -95,22 +102,56 @@ def update_employee(db, employee_id, data):
 
 
 # ---------------------------------------------------------------------- leave
-def leave_balance(db, employee_id, year=None):
-    year = year or today().year
-    used = db.execute(
+def _leave_days(db, employee_id, year, status):
+    return db.execute(
         "SELECT COALESCE(SUM(days), 0) FROM leave_requests"
-        " WHERE employee_id = ? AND status = 'approved' AND substr(start_date, 1, 4) = ?",
-        (employee_id, str(year)),
+        " WHERE employee_id = ? AND status = ? AND substr(start_date, 1, 4) = ?",
+        (employee_id, status, str(year)),
     ).fetchone()[0]
-    entitlement = rules.ANNUAL_LEAVE_ENTITLEMENT
-    return {"year": year, "entitlement": entitlement, "used": used, "remaining": entitlement - used}
+
+
+def leave_balance(db, employee_id, year=None, on_date=None):
+    """Annual leave for a year. Entitlement depends on service completed on `on_date` (rule R7).
+
+    A request that crosses 31 December is charged to the year it starts in (open question Q3).
+    """
+    year = year or today().year
+    if on_date is None:
+        on_date = today() if year == today().year else date(year, 1, 1)
+    emp = get_employee(db, employee_id)
+    entitlement = rules.annual_leave_entitlement(parse_date(emp["hire_date"]), on_date)
+    used = _leave_days(db, employee_id, year, "approved")
+    pending = _leave_days(db, employee_id, year, "pending")
+    return {
+        "year": year,
+        "entitlement": entitlement,
+        "used": used,
+        "pending": pending,
+        "remaining": entitlement - used,
+    }
 
 
 def create_leave(db, employee_id, start, end):
-    start_d, end_d = parse_date(start), parse_date(end)
+    emp = get_employee(db, employee_id)
+    start_d, end_d = parse_date(start, "Start date"), parse_date(end, "End date")
     if end_d < start_d:
         raise ValueError("End date must be on or after the start date")
+    if start_d < parse_date(emp["hire_date"]):
+        raise ValueError("Leave cannot start before the hire date")
     days = rules.working_days(start_d, end_d)
+    if days == 0:
+        raise ValueError("The request has no working days (Friday and Saturday are the weekend)")
+    overlap = db.execute(
+        "SELECT 1 FROM leave_requests WHERE employee_id = ? AND status IN ('pending', 'approved')"
+        " AND start_date <= ? AND end_date >= ? LIMIT 1",
+        (employee_id, end_d.isoformat(), start_d.isoformat()),
+    ).fetchone()
+    if overlap:
+        raise Conflict("These dates overlap an existing leave request")
+    balance = leave_balance(db, employee_id, year=start_d.year, on_date=start_d)
+    available = balance["entitlement"] - balance["used"] - balance["pending"]
+    if days > available:
+        raise ValueError(f"The request is {days} working days but only {max(available, 0)} are available")
     cur = db.execute(
         "INSERT INTO leave_requests (employee_id, start_date, end_date, days, status, created_at)"
         " VALUES (?, ?, ?, ?, 'pending', ?)",
@@ -150,6 +191,10 @@ def decide_leave(db, user, leave_id, decision):
     )
     if not allowed:
         raise PermissionError("You cannot decide this request")
+    if row["employee_id"] == user["employee_id"]:
+        raise PermissionError("You cannot decide your own leave request")
+    if row["status"] != "pending":
+        raise Conflict(f"This request is already {row['status']}")
     db.execute(
         "UPDATE leave_requests SET status = ?, decided_by = ? WHERE id = ?",
         (decision, user["id"], leave_id),

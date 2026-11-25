@@ -46,6 +46,11 @@ def completed_years(hire_date, on_date):
     return years
 
 
+def annual_leave_entitlement(hire_date, on_date):
+    """21 days, rising to 30 days once 5 years of service are completed (rule R7)."""
+    return 30 if completed_years(hire_date, on_date) >= 5 else ANNUAL_LEAVE_ENTITLEMENT
+
+
 def years_of_service(hire_date, end_date):
     """Service in years: whole calendar years, plus the part of the last year as a fraction of that year.
 

@@ -154,6 +154,9 @@ def leave_decide(leave_id, decision):
         abort(404)
     except PermissionError:
         abort(403)
+    except services.Conflict as exc:
+        flash(str(exc), "error")
+        return redirect(url_for("web.approvals"))
     flash(f"Request {decision}d", "ok")
     return redirect(url_for("web.approvals"))
 

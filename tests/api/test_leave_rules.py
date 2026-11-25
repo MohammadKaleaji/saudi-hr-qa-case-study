@@ -145,3 +145,29 @@ def test_invalid_decision_value_is_rejected(server):
 def test_decision_on_a_missing_request_is_not_found(server):
     """TC-LVE-23 | Brief | Deciding on a request that does not exist returns 404"""
     assert decide(server, "manager", 99999, "approved").status_code == 404
+
+
+# ---- added with the fixes (BUG-004 to BUG-010): not part of the 129-test baseline ----
+def test_admin_can_approve_an_hr_request(server):
+    """TC-LVE-24 | EX-3 | HR cannot self-approve, so the admin login can approve HR's leave"""
+    leave_id = request_leave(server, "hr", "2028-04-02", "2028-04-03").json()["id"]
+    assert decide(server, "admin", leave_id, "approved").status_code == 200
+
+
+def test_manager_cannot_approve_their_own_leave(server):
+    """TC-LVE-25 | EX-3 | A manager cannot approve their own leave request"""
+    leave_id = request_leave(server, "manager", "2028-05-07", "2028-05-08").json()["id"]
+    assert decide(server, "manager", leave_id, "approved").status_code == 403
+
+
+def test_a_rejected_request_does_not_block_the_same_dates(server):
+    """TC-LVE-26 | EX-1 | After a rejection the employee can ask for the same dates again"""
+    first = request_leave(server, "employee", "2028-06-04", "2028-06-05").json()["id"]
+    decide(server, "manager", first, "rejected")
+    assert request_leave(server, "employee", "2028-06-04", "2028-06-05").status_code == 201
+
+
+def test_pending_requests_count_against_what_can_still_be_requested(server):
+    """TC-LVE-27 | Q2 | Two pending requests of 20 working days each cannot both be made against 30 days (Khalid)"""
+    assert request_leave(server, "employee", "2028-07-02", "2028-07-27").status_code == 201  # 20 working days
+    assert request_leave(server, "employee", "2028-11-05", "2028-11-30").status_code in (400, 409)  # 20 more
