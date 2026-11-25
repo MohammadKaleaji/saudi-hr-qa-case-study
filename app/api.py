@@ -11,6 +11,26 @@ bp = Blueprint("api", __name__, url_prefix="/api")
 SALARY_FIELDS = ("basic_salary", "housing_allowance", "transport_allowance")
 
 
+def json_body():
+    """The request body if it is a JSON object, otherwise None."""
+    body = request.get_json(silent=True)
+    return body if isinstance(body, dict) else None
+
+
+def bad_body():
+    return jsonify(error="Send a JSON object"), 400
+
+
+def as_int(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and value.strip().isdigit():
+        return int(value)
+    return None
+
+
 def employee_dict(emp, show_salary):
     data = dict(emp)
     if not show_salary:
@@ -21,7 +41,9 @@ def employee_dict(emp, show_salary):
 
 @bp.route("/login", methods=["POST"])
 def login():
-    body = request.get_json(silent=True) or {}
+    body = json_body()
+    if body is None:
+        return bad_body()
     row = get_db().execute("SELECT * FROM users WHERE username = ?", (body.get("username", ""),)).fetchone()
     if row and check_password_hash(row["password_hash"], body.get("password", "")):
         session.clear()
@@ -53,8 +75,13 @@ def employee(employee_id):
 @bp.route("/employees", methods=["POST"])
 @roles_required("hr", "admin")
 def employee_create():
+    body = json_body()
+    if body is None:
+        return bad_body()
     try:
-        new_id = services.create_employee(get_db(), request.get_json(silent=True) or {})
+        new_id = services.create_employee(get_db(), body)
+    except services.Conflict as exc:
+        return jsonify(error=str(exc)), 409
     except ValueError as exc:
         return jsonify(error=str(exc)), 400
     return jsonify(id=new_id), 201
@@ -78,7 +105,9 @@ def leave_create():
     user = current_user()
     if user["employee_id"] is None:
         return jsonify(error="No employee record"), 400
-    body = request.get_json(silent=True) or {}
+    body = json_body()
+    if body is None:
+        return bad_body()
     try:
         new_id = services.create_leave(get_db(), user["employee_id"], body.get("start_date"), body.get("end_date"))
     except services.Conflict as exc:
@@ -92,7 +121,9 @@ def leave_create():
 @bp.route("/leave/<int:leave_id>/decision", methods=["POST"])
 @roles_required("manager", "hr", "admin")
 def leave_decision(leave_id):
-    body = request.get_json(silent=True) or {}
+    body = json_body()
+    if body is None:
+        return bad_body()
     if body.get("decision") not in ("approved", "rejected"):
         return jsonify(error="decision must be approved or rejected"), 400
     try:
@@ -109,8 +140,13 @@ def leave_decision(leave_id):
 @bp.route("/eos", methods=["POST"])
 @roles_required("hr", "admin")
 def eos():
-    body = request.get_json(silent=True) or {}
-    emp = services.get_employee(get_db(), body.get("employee_id"))
+    body = json_body()
+    if body is None:
+        return bad_body()
+    employee_id = as_int(body.get("employee_id"))
+    if employee_id is None:
+        return jsonify(error="employee_id must be a number"), 400
+    emp = services.get_employee(get_db(), employee_id)
     if emp is None:
         return jsonify(error="Employee not found"), 404
     try:

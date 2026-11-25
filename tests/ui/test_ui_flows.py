@@ -152,3 +152,14 @@ def test_log_out_returns_to_the_login_page(page):
     ui_login(page, "hr")
     logout(page)
     assert page.locator("#login-button").is_visible()
+
+
+# ---- added with the fixes: not part of the 129-test baseline ----
+def test_hr_can_edit_an_existing_employee_without_a_duplicate_id_error(page):
+    """TC-UI-14 | BUG-013 | Saving an existing employee again is not blocked by the duplicate-ID check"""
+    ui_login(page, "hr")
+    page.goto(page.server.url("/employees/3/edit"))
+    page.fill("#job_title", "Senior QA Engineer")
+    page.click("#save-employee")
+    assert page.locator('[data-testid="flash"]').inner_text().startswith("Employee saved")
+    assert "Senior QA Engineer" in page.content()
