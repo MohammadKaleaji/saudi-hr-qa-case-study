@@ -1,7 +1,7 @@
 from flask import Blueprint, abort, flash, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
-from . import services
+from . import rules, services
 from .auth import current_user, login_required, roles_required
 from .db import get_db
 
@@ -175,7 +175,7 @@ def eos():
             except ValueError as exc:
                 flash(str(exc), "error")
     employees_ = db.execute("SELECT id, name_en FROM employees ORDER BY name_en").fetchall()
-    return render_template("eos.html", employees=employees_, result=result)
+    return render_template("eos.html", employees=employees_, result=result, reasons=rules.EOS_REASONS)
 
 
 # ----------------------------------------------------------------- iqama report
