@@ -1,0 +1,222 @@
+[
+  {
+    "id": "BUG-001", "title": "Years of service use days divided by 365, so leap days inflate the end-of-service award",
+    "severity": "Medium", "area": "End of service", "tests": ["TC-EOS-02"], "found_by": "Automated (boundary analysis)",
+    "steps": "Employee hired 1 Mar 2019, last day 1 Mar 2022 (exactly 3 years), wage 10,000 SAR, reason: termination.",
+    "expected": "15,000.00 SAR (3 years x 5,000).",
+    "actual": "15,013.70 SAR. Also 35,054.79 instead of 35,000.00 (6 years) and 75,082.19 instead of 75,000.00 (10 years).",
+    "impact": "Every employee whose service spans a 29 February is overpaid by roughly one day's worth per leap day. The error is small but systematic, and it shows up in any audit of exact-anniversary cases."
+  },
+  {
+    "id": "BUG-002", "title": "Resignation at exactly 5 years pays two thirds instead of one third",
+    "severity": "High", "area": "End of service", "tests": ["TC-EOS-17"], "found_by": "Automated (boundary analysis)",
+    "steps": "Employee hired 1 Jan 2021 resigns on 1 Jan 2026 (exactly 5 years), wage 10,000 SAR.",
+    "expected": "8,333.33 SAR. Rule R4: 2 years up to 5 years pays one third of the 25,000 award.",
+    "actual": "16,684.93 SAR (two-thirds band). The tier test is 'under 5 years', and years come out as 5.0027 because of BUG-001.",
+    "impact": "The employee is paid about double at the tier boundary. A wrong legal payout at a specific, predictable date."
+  },
+  {
+    "id": "BUG-003", "title": "Calculator has no full-award exceptions (force majeure, marriage or childbirth)",
+    "severity": "High", "area": "End of service", "tests": ["TC-UI-06"], "found_by": "Automated (requirements review)",
+    "steps": "Log in as HR and open End of service. Look at the Reason list.",
+    "expected": "Options for leaving because of force majeure, and for a woman leaving within 6 months of marriage or 3 months of childbirth. Rule R6: these get the full award even on resignation.",
+    "actual": "Only 'Termination by employer', 'Contract ended' and 'Resignation'. A qualifying resignation is reduced to one third or two thirds, or to zero under 2 years.",
+    "impact": "HR is shown an amount that is too low for protected cases. A requirement gap: the brief did not mention these cases, but the Labor Law does.",
+    "evidence": "evidence/BUG-003-before.png"
+  },
+  {
+    "id": "BUG-004", "title": "Annual leave is always 21 days; employees with 5+ years should get 30",
+    "severity": "High", "area": "Leave", "tests": ["TC-LVE-05", "TC-LVE-07"], "found_by": "Automated (requirements review)",
+    "steps": "GET /api/leave/balance/4 (Khalid, hired Feb 2020, 6 years of service). Also an employee hired 24 Nov 2021 (5 years and 1 day on 25 Nov 2026).",
+    "expected": "entitlement = 30 (rule R7).",
+    "actual": "entitlement = 21 for both.",
+    "impact": "Long-serving employees are under-entitled by 9 days a year. Another requirement gap: the brief said 21 days only."
+  },
+  {
+    "id": "BUG-005", "title": "A request with zero working days is accepted",
+    "severity": "Low", "area": "Leave", "tests": ["TC-LVE-11"], "found_by": "Automated (equivalence classes)",
+    "steps": "As an employee, request leave from Friday 5 Mar 2027 to Saturday 6 Mar 2027.",
+    "expected": "Rejected with a clear message (no working days).",
+    "actual": "HTTP 201: saved as a pending request for 0 days.",
+    "impact": "Clutters the manager's approvals with empty requests."
+  },
+  {
+    "id": "BUG-006", "title": "Overlapping leave requests are accepted",
+    "severity": "Medium", "area": "Leave", "tests": ["TC-LVE-12"], "found_by": "Exploratory EX-1",
+    "steps": "As the same employee, request 4-8 Apr 2027, then 6-10 Apr 2027.",
+    "expected": "The second request is rejected.",
+    "actual": "Both saved (HTTP 201 twice).",
+    "impact": "The same days can be deducted twice, or the same absence approved twice, so balances stop being trustworthy."
+  },
+  {
+    "id": "BUG-007", "title": "A request far above the remaining balance is accepted",
+    "severity": "Medium", "area": "Leave", "tests": ["TC-LVE-13"], "found_by": "Automated (boundary analysis)",
+    "steps": "As an employee with 21 days, request 2 May 2027 to 22 Jul 2027 (60 working days).",
+    "expected": "Rejected, or clearly flagged as unpaid leave. Open question Q2 for the product owner.",
+    "actual": "HTTP 201: saved as pending.",
+    "impact": "Managers can approve leave the employee is not entitled to, and annual leave cannot be paid out in cash during service (R7), so the balance must stay meaningful."
+  },
+  {
+    "id": "BUG-008", "title": "HR can approve their own leave request",
+    "severity": "Medium", "area": "Leave", "tests": ["TC-LVE-20"], "found_by": "Exploratory EX-3",
+    "steps": "Log in as HR (Noura), request leave, then approve that same request.",
+    "expected": "Refused: nobody approves their own request.",
+    "actual": "HTTP 200: approved by the requester.",
+    "impact": "No separation of duties. A normal control in any HR or payroll process."
+  },
+  {
+    "id": "BUG-009", "title": "An approved decision can be reversed to rejected (and the reverse)",
+    "severity": "Medium", "area": "Leave", "tests": ["TC-LVE-21"], "found_by": "Exploratory EX-1 (state transitions)",
+    "steps": "Manager approves a request, then sends decision 'rejected' for the same request.",
+    "expected": "Refused: a decided request is final.",
+    "actual": "HTTP 200: status changes from approved to rejected.",
+    "impact": "The balance and the audit trail change after the fact, and the employee may already be on leave."
+  },
+  {
+    "id": "BUG-010", "title": "Leave can start before the employee's hire date",
+    "severity": "Low", "area": "Leave", "tests": ["TC-EXP-03"], "found_by": "Exploratory EX-4",
+    "steps": "As Mariam (hired 1 May 2023), request 1-5 Jan 2023.",
+    "expected": "Rejected.",
+    "actual": "HTTP 201: saved.",
+    "impact": "Impossible data in the leave history."
+  },
+  {
+    "id": "BUG-011", "title": "ID and Iqama numbers are not validated (length, digits, prefix vs nationality)",
+    "severity": "High", "area": "Employee records", "tests": ["TC-EMP-06", "TC-EMP-07", "TC-EMP-08"], "found_by": "Automated (equivalence classes)",
+    "steps": "As HR, create employees with ID 123456789 (9 digits), 12345678901 (11), 10123ABCDE (letters), '1012 345678' (space), a citizen starting with 2, and a resident starting with 1.",
+    "expected": "All rejected. Rule R10: 10 digits; 1 = citizen, 2 = resident.",
+    "actual": "All six saved (HTTP 201).",
+    "impact": "Identity data feeds Qiwa, GOSI and Mudad matching. Research area 2 lists wrong ID numbers as a common cause of failed transfers and violations."
+  },
+  {
+    "id": "BUG-012", "title": "Arabic-Indic digits in an ID are stored as typed",
+    "severity": "Medium", "area": "Employee records", "tests": ["TC-EMP-09"], "found_by": "Exploratory EX-2",
+    "steps": "Create an employee with ID ١٠١٢٣٤٥٦٧٩١ (typed with Arabic-Indic digits).",
+    "expected": "Converted to 1012345691 or rejected with a clear message.",
+    "actual": "Saved as the Arabic-Indic digits, which will not match any system that uses 0-9.",
+    "impact": "Silent mismatches in later lookups and exports. Common when HR staff type with an Arabic keyboard."
+  },
+  {
+    "id": "BUG-013", "title": "Two employees can share the same ID number",
+    "severity": "Medium", "area": "Employee records", "tests": ["TC-EMP-10"], "found_by": "Automated (error guessing)",
+    "steps": "Create two employees with the same ID.",
+    "expected": "The second is rejected (HTTP 400 or 409).",
+    "actual": "Both saved (HTTP 201).",
+    "impact": "Duplicate people in the register; wrong end-of-service or leave attached to the wrong record."
+  },
+  {
+    "id": "BUG-014", "title": "A negative salary is accepted",
+    "severity": "Medium", "area": "Employee records", "tests": ["TC-EMP-11"], "found_by": "Automated (boundary analysis)",
+    "steps": "Create an employee with basic salary -5000.",
+    "expected": "Rejected.",
+    "actual": "HTTP 201: saved.",
+    "impact": "A negative wage produces a negative end-of-service award."
+  },
+  {
+    "id": "BUG-015", "title": "A line manager ID that does not exist is accepted",
+    "severity": "Low", "area": "Employee records", "tests": ["TC-EMP-12"], "found_by": "Automated (error guessing)",
+    "steps": "Create an employee with manager_id 9999.",
+    "expected": "Rejected.",
+    "actual": "HTTP 201: saved.",
+    "impact": "Leave requests of that employee have no approver."
+  },
+  {
+    "id": "BUG-016", "title": "A non-Saudi can be saved without an Iqama expiry date",
+    "severity": "Medium", "area": "Employee records", "tests": ["TC-EMP-13"], "found_by": "Automated (risk analysis)",
+    "steps": "Create a non-Saudi employee with no Iqama expiry.",
+    "expected": "Rejected: the expiry is needed for the expiry report.",
+    "actual": "HTTP 201: saved. The employee never appears in the Iqama expiry report.",
+    "impact": "A silent compliance gap: an expired Iqama goes unnoticed."
+  },
+  {
+    "id": "BUG-017", "title": "Arabic search fails on common spelling variants",
+    "severity": "Medium", "area": "Arabic and search", "tests": ["TC-SRC-06"], "found_by": "Exploratory EX-2",
+    "steps": "Search for 'احمد' (stored: أحمد), 'نوره' (stored: نورة), and 'عُمَر' typed with vowel marks (stored: عمر).",
+    "expected": "Each finds the person.",
+    "actual": "No results for all three.",
+    "impact": "HR cannot find people with a different but equally correct spelling. Research area 4."
+  },
+  {
+    "id": "BUG-018", "title": "Salary 'nan' crashes the server; 'inf' and '-inf' are stored",
+    "severity": "Medium", "area": "Robustness", "tests": ["TC-EXP-01"], "found_by": "Exploratory EX-4",
+    "steps": "Create an employee with basic_salary set to nan, inf or -inf.",
+    "expected": "HTTP 400.",
+    "actual": "'nan': HTTP 500 (server error). 'inf' and '-inf': HTTP 201, stored.",
+    "impact": "A crash from user input, and infinite values that break every later calculation."
+  },
+  {
+    "id": "BUG-019", "title": "No length limit on names",
+    "severity": "Low", "area": "Robustness", "tests": ["TC-EXP-02"], "found_by": "Exploratory EX-4",
+    "steps": "Create an employee with a 10,000-character English name.",
+    "expected": "Rejected.",
+    "actual": "HTTP 201: saved.",
+    "impact": "Breaks page layouts and exports."
+  },
+  {
+    "id": "BUG-020", "title": "Malformed requests cause server errors (500)",
+    "severity": "Low", "area": "Robustness", "tests": ["TC-EXP-04", "TC-EXP-05", "TC-EXP-06"], "found_by": "Exploratory EX-4",
+    "steps": "Send a JSON list instead of an object to /api/employees; request /api/employees/99999999999999999999; send employee_id as a list to /api/eos.",
+    "expected": "A 4xx answer each time.",
+    "actual": "HTTP 500 each time.",
+    "impact": "Crashes on bad input hide real faults in logs and give attackers information."
+  },
+  {
+    "id": "BUG-021", "title": "Raw Python error messages are shown to users",
+    "severity": "Low", "area": "Usability", "tests": ["TC-UI-09"], "found_by": "Automated (usability)",
+    "steps": "On Add employee, type 'abc' as the basic salary and save.",
+    "expected": "A plain message such as 'Basic salary must be a number'.",
+    "actual": "\"could not convert string to float: 'abc'\". Bad dates show \"time data ... does not match format\".",
+    "impact": "Confusing to HR staff and reveals internal details.",
+    "evidence": "evidence/BUG-021-before.png"
+  },
+  {
+    "id": "BUG-022", "title": "No limit on login attempts",
+    "severity": "High", "area": "Security", "tests": ["TC-SEC-07"], "found_by": "Automated (security)",
+    "steps": "Send 15 wrong passwords for the HR account in a row.",
+    "expected": "Blocked or slowed (HTTP 429) after a few attempts.",
+    "actual": "All 15 answered HTTP 401; no limit.",
+    "impact": "HR accounts can be guessed at machine speed. They open salary and identity data, which the Saudi data protection law makes the employer responsible for."
+  },
+  {
+    "id": "BUG-023", "title": "State-changing requests are accepted from another website (no CSRF protection)",
+    "severity": "High", "area": "Security", "tests": ["TC-SEC-03"], "found_by": "Automated (security)",
+    "steps": "As a logged-in manager, POST /leave/<id>/approve with the header Origin: http://evil.example.",
+    "expected": "Refused (HTTP 400 or 403).",
+    "actual": "HTTP 302: the approval went through.",
+    "impact": "A manager who visits a malicious page can have leave approved without knowing."
+  },
+  {
+    "id": "BUG-024", "title": "Session cookie has no SameSite setting",
+    "severity": "Low", "area": "Security", "tests": ["TC-SEC-02"], "found_by": "Automated (security)",
+    "steps": "Log in and read the Set-Cookie header.",
+    "expected": "HttpOnly and SameSite present.",
+    "actual": "session=...; HttpOnly; Path=/ (no SameSite).",
+    "impact": "Removes a cheap extra defence against cross-site requests (see BUG-023)."
+  },
+  {
+    "id": "BUG-025", "title": "Missing basic security headers",
+    "severity": "Low", "area": "Security", "tests": ["TC-SEC-04"], "found_by": "Automated (security)",
+    "steps": "GET /login and read the response headers.",
+    "expected": "X-Content-Type-Options: nosniff, and clickjacking protection (X-Frame-Options or CSP frame-ancestors).",
+    "actual": "Neither header is sent.",
+    "impact": "Hardening gap; the pages can be framed by another site."
+  },
+  {
+    "id": "BUG-026", "title": "Arabic text is displayed left-to-right",
+    "severity": "Low", "area": "Arabic and search", "tests": ["TC-UI-08"], "found_by": "Automated (i18n)",
+    "steps": "Open an employee page and check the direction of the Arabic name.",
+    "expected": "Right-to-left (or automatic) direction for Arabic text.",
+    "actual": "Computed direction is 'ltr'.",
+    "impact": "Names that mix Arabic, digits or punctuation can render in the wrong order.",
+    "evidence": "evidence/BUG-026-before.png"
+  },
+  {
+    "id": "BUG-027", "title": "Employee list needs sideways scrolling on a phone",
+    "severity": "Low", "area": "Usability", "tests": ["TC-UI-11"], "found_by": "Automated (responsive)",
+    "steps": "Open the employee list at 375 px width.",
+    "expected": "No horizontal scroll.",
+    "actual": "The page is 117 px wider than the screen; the Add employee button is cut off.",
+    "impact": "HR staff and managers use phones.",
+    "evidence": "evidence/BUG-027-before.png"
+  }
+]
