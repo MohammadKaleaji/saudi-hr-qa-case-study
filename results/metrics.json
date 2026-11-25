@@ -1,0 +1,96 @@
+{
+  "baseline": {
+    "version": "v1.0-baseline-1-g28cec54",
+    "total": 129,
+    "passed": 88,
+    "failed": 41
+  },
+  "final": {
+    "version": "v1.0-qa-baseline-7-g7cfbedb",
+    "total": 142,
+    "passed": 142,
+    "failed": 0
+  },
+  "new_tests_added": 13,
+  "defects_total": 29,
+  "defects_found_at_baseline": 27,
+  "defects_found_after_baseline": 2,
+  "defects_fixed_and_verified": 29,
+  "defects_open": 0,
+  "by_severity": {
+    "Critical": 0,
+    "High": 7,
+    "Medium": 11,
+    "Low": 11
+  },
+  "by_area": {
+    "Leave": 7,
+    "Employee records": 7,
+    "Security": 4,
+    "End of service": 3,
+    "Robustness": 3,
+    "Usability": 3,
+    "Arabic and search": 2
+  },
+  "by_method": {
+    "Automated tests": 18,
+    "Exploratory": 9,
+    "Fix verification / evidence review": 2
+  },
+  "baseline_failing_tests": 41,
+  "baseline_pass_rate": 68.2,
+  "final_pass_rate": 100.0,
+  "by_layer_baseline": {
+    "Unit": {
+      "total": 29,
+      "failed": 4
+    },
+    "API": {
+      "total": 87,
+      "failed": 33
+    },
+    "Browser": {
+      "total": 13,
+      "failed": 4
+    }
+  },
+  "by_area_tests_baseline": {
+    "End of service": {
+      "total": 27,
+      "failed": 4
+    },
+    "Leave": {
+      "total": 27,
+      "failed": 7
+    },
+    "Employee records": {
+      "total": 18,
+      "failed": 11
+    },
+    "Search (Arabic)": {
+      "total": 8,
+      "failed": 3
+    },
+    "Access control": {
+      "total": 16,
+      "failed": 0
+    },
+    "Web security": {
+      "total": 7,
+      "failed": 4
+    },
+    "Iqama report": {
+      "total": 5,
+      "failed": 0
+    },
+    "Browser flows": {
+      "total": 13,
+      "failed": 4
+    },
+    "Exploratory (robustness)": {
+      "total": 8,
+      "failed": 8
+    }
+  },
+  "fix_commits": 7
+}

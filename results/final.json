@@ -1,0 +1,1005 @@
+{
+  "run_at": "2026-11-25T23:50:34+00:00",
+  "app_version": "v1.0-qa-baseline-7-g7cfbedb",
+  "fixed_today": "2026-11-25",
+  "total": 142,
+  "counts": {
+    "passed": 142
+  },
+  "results": [
+    {
+      "nodeid": "tests/api/test_access_control.py::test_anonymous_api_call_is_rejected",
+      "title": "TC-ACL-01 | PDPL | The employee list needs a login",
+      "outcome": "passed",
+      "duration_s": 0.005,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_anonymous_web_page_redirects_to_login",
+      "title": "TC-ACL-02 | PDPL | An anonymous visit to /employees is sent to the login page",
+      "outcome": "passed",
+      "duration_s": 0.003,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_employee_list_contains_only_themselves",
+      "title": "TC-ACL-03 | PDPL | An employee sees only their own record in the list",
+      "outcome": "passed",
+      "duration_s": 0.102,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_employee_cannot_open_a_colleague_record",
+      "title": "TC-ACL-04 | PDPL | An employee cannot open a colleague's record by ID",
+      "outcome": "passed",
+      "duration_s": 0.103,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_employee_can_see_their_own_salary",
+      "title": "TC-ACL-05 | Brief | An employee sees their own salary",
+      "outcome": "passed",
+      "duration_s": 0.132,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_manager_list_is_limited_to_the_team",
+      "title": "TC-ACL-06 | PDPL | A manager sees themself and their direct reports only",
+      "outcome": "passed",
+      "duration_s": 0.213,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_manager_sees_a_report_without_salary",
+      "title": "TC-ACL-07 | PDPL | A manager opening a direct report sees no salary fields",
+      "outcome": "passed",
+      "duration_s": 0.214,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_manager_cannot_open_someone_outside_the_team",
+      "title": "TC-ACL-08 | PDPL | A manager cannot open an employee outside their team (Ahmed Khan, id 6)",
+      "outcome": "passed",
+      "duration_s": 0.189,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_hr_sees_all_employees_with_salary",
+      "title": "TC-ACL-09 | Brief | HR sees every employee and their salary",
+      "outcome": "passed",
+      "duration_s": 0.173,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_employee_cannot_open_the_end_of_service_page",
+      "title": "TC-ACL-10 | Brief | The end-of-service page is HR and Admin only",
+      "outcome": "passed",
+      "duration_s": 0.097,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_employee_cannot_open_the_iqama_report",
+      "title": "TC-ACL-11 | Brief | The Iqama expiry report is HR and Admin only",
+      "outcome": "passed",
+      "duration_s": 0.1,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_employee_cannot_open_a_colleague_edit_page",
+      "title": "TC-ACL-12 | PDPL | An employee cannot open the edit page of another employee",
+      "outcome": "passed",
+      "duration_s": 0.103,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_employee_cannot_read_a_colleague_leave_balance",
+      "title": "TC-ACL-13 | PDPL | An employee cannot read a colleague's leave balance",
+      "outcome": "passed",
+      "duration_s": 0.105,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_employee_cannot_use_the_end_of_service_api",
+      "title": "TC-ACL-14 | Brief | The end-of-service API is HR and Admin only",
+      "outcome": "passed",
+      "duration_s": 0.101,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_session_ends_at_logout",
+      "title": "TC-ACL-15 | PDPL | After logging out, the same cookie no longer opens the employee list",
+      "outcome": "passed",
+      "duration_s": 0.112,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_access_control.py::test_unknown_employee_is_404",
+      "title": "TC-ACL-16 | Brief | An employee ID that does not exist returns 404",
+      "outcome": "passed",
+      "duration_s": 0.097,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_hr_can_create_a_valid_employee",
+      "title": "TC-EMP-01 | Brief | HR can create a valid employee",
+      "outcome": "passed",
+      "duration_s": 0.14,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_english_name_is_required",
+      "title": "TC-EMP-02 | Brief | An employee without an English name is rejected",
+      "outcome": "passed",
+      "duration_s": 0.114,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_id_number_is_required",
+      "title": "TC-EMP-03 | Brief | An employee without an ID or Iqama number is rejected",
+      "outcome": "passed",
+      "duration_s": 0.098,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_hire_date_must_be_a_real_date",
+      "title": "TC-EMP-04 | Brief | An impossible hire date (30 Feb) is rejected",
+      "outcome": "passed",
+      "duration_s": 0.148,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_salary_must_be_a_number",
+      "title": "TC-EMP-05 | Brief | A salary that is not a number is rejected",
+      "outcome": "passed",
+      "duration_s": 0.177,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_id_number_must_be_ten_digits[9-digits]",
+      "title": "TC-EMP-06 | R10 | An ID that is not exactly 10 digits is rejected",
+      "outcome": "passed",
+      "duration_s": 0.102,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_id_number_must_be_ten_digits[11-digits]",
+      "title": "TC-EMP-06 | R10 | An ID that is not exactly 10 digits is rejected",
+      "outcome": "passed",
+      "duration_s": 0.106,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_id_number_must_be_ten_digits[letters]",
+      "title": "TC-EMP-06 | R10 | An ID that is not exactly 10 digits is rejected",
+      "outcome": "passed",
+      "duration_s": 0.109,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_id_number_must_be_ten_digits[space-inside]",
+      "title": "TC-EMP-06 | R10 | An ID that is not exactly 10 digits is rejected",
+      "outcome": "passed",
+      "duration_s": 0.095,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_saudi_citizen_id_must_start_with_1",
+      "title": "TC-EMP-07 | R10 | A citizen cannot have an ID starting with 2 (that is a resident number)",
+      "outcome": "passed",
+      "duration_s": 0.1,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_non_saudi_iqama_must_start_with_2",
+      "title": "TC-EMP-08 | R10 | A resident cannot have an Iqama starting with 1 (that is a citizen number)",
+      "outcome": "passed",
+      "duration_s": 0.1,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_arabic_indic_digits_in_id_are_not_stored_as_typed",
+      "title": "TC-EMP-09 | R10 | An ID typed with Arabic-Indic digits is normalised to 0-9 or rejected, never stored as typed",
+      "outcome": "passed",
+      "duration_s": 0.12,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_duplicate_id_number_is_rejected",
+      "title": "TC-EMP-10 | Brief | Two employees cannot share the same ID number",
+      "outcome": "passed",
+      "duration_s": 0.263,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_negative_salary_is_rejected",
+      "title": "TC-EMP-11 | Brief | A negative basic salary is rejected",
+      "outcome": "passed",
+      "duration_s": 0.105,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_unknown_line_manager_is_rejected",
+      "title": "TC-EMP-12 | Brief | A line manager ID that does not exist is rejected",
+      "outcome": "passed",
+      "duration_s": 0.1,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_non_saudi_needs_an_iqama_expiry_date",
+      "title": "TC-EMP-13 | Brief | A non-Saudi saved without an Iqama expiry would never reach the expiry report",
+      "outcome": "passed",
+      "duration_s": 0.095,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_employee_role_cannot_create_employees",
+      "title": "TC-EMP-14 | Brief | An employee login cannot create employees",
+      "outcome": "passed",
+      "duration_s": 0.102,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_employee_records.py::test_script_in_a_name_is_returned_as_plain_text",
+      "title": "TC-EMP-15 | Security | HTML in a name is stored and returned as text, not interpreted",
+      "outcome": "passed",
+      "duration_s": 0.254,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_eos_api_and_iqama_report.py::test_end_of_service_for_a_long_serving_resignation",
+      "title": "TC-EOS-21 | R1,R3,R5 | Ahmed (12.7 years, wage 14,650) resigning gets the full award of about 148,784",
+      "outcome": "passed",
+      "duration_s": 0.131,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_eos_api_and_iqama_report.py::test_end_of_service_result_shows_the_wage_used",
+      "title": "TC-EOS-22 | R3 | The result shows the wage used: basic + housing + transport",
+      "outcome": "passed",
+      "duration_s": 0.119,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_eos_api_and_iqama_report.py::test_end_of_service_needs_a_known_employee",
+      "title": "TC-EOS-23 | Brief | An unknown employee returns 404",
+      "outcome": "passed",
+      "duration_s": 0.136,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_eos_api_and_iqama_report.py::test_end_of_service_rejects_a_bad_date",
+      "title": "TC-EOS-24 | Brief | A date that is not a real date returns 400",
+      "outcome": "passed",
+      "duration_s": 0.207,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_eos_api_and_iqama_report.py::test_end_of_service_is_not_open_to_managers",
+      "title": "TC-EOS-25 | Brief | A manager cannot use the calculator",
+      "outcome": "passed",
+      "duration_s": 0.17,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_eos_api_and_iqama_report.py::test_report_lists_iqamas_expiring_within_90_days",
+      "title": "TC-IQM-01 | Brief | The report lists Ahmed and Omar and leaves out Yousef",
+      "outcome": "passed",
+      "duration_s": 0.111,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_eos_api_and_iqama_report.py::test_report_is_sorted_by_soonest_expiry",
+      "title": "TC-IQM-02 | Brief | The soonest expiry is listed first (Ahmed, then Omar)",
+      "outcome": "passed",
+      "duration_s": 0.107,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_eos_api_and_iqama_report.py::test_day_90_is_included_and_day_91_is_excluded",
+      "title": "TC-IQM-03 | Brief | Expiry on day 90 (23 Feb 2027) is listed; day 91 (24 Feb 2027) is not",
+      "outcome": "passed",
+      "duration_s": 0.366,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_eos_api_and_iqama_report.py::test_already_expired_iqama_is_listed",
+      "title": "TC-IQM-04 | Brief | An Iqama that already expired is still listed",
+      "outcome": "passed",
+      "duration_s": 0.234,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_eos_api_and_iqama_report.py::test_saudi_citizens_never_appear",
+      "title": "TC-IQM-05 | Brief | A Saudi citizen is never in the Iqama report",
+      "outcome": "passed",
+      "duration_s": 0.245,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_exploratory_findings.py::test_salary_must_be_a_real_finite_number[nan]",
+      "title": "TC-EXP-01 | EX-4 | A salary of NaN or Infinity is rejected",
+      "outcome": "passed",
+      "duration_s": 0.109,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_exploratory_findings.py::test_salary_must_be_a_real_finite_number[inf]",
+      "title": "TC-EXP-01 | EX-4 | A salary of NaN or Infinity is rejected",
+      "outcome": "passed",
+      "duration_s": 0.191,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_exploratory_findings.py::test_salary_must_be_a_real_finite_number[minus-inf]",
+      "title": "TC-EXP-01 | EX-4 | A salary of NaN or Infinity is rejected",
+      "outcome": "passed",
+      "duration_s": 0.204,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_exploratory_findings.py::test_name_has_a_sensible_length_limit",
+      "title": "TC-EXP-02 | EX-4 | A 10,000-character name is rejected",
+      "outcome": "passed",
+      "duration_s": 0.147,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_exploratory_findings.py::test_leave_cannot_start_before_the_hire_date",
+      "title": "TC-EXP-03 | EX-4 | Leave in January 2023 is rejected for an employee hired in May 2023 (Mariam)",
+      "outcome": "passed",
+      "duration_s": 0.099,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_exploratory_findings.py::test_a_json_list_instead_of_an_object_is_a_client_error",
+      "title": "TC-EXP-04 | EX-4 | Sending a JSON list where an object is expected returns 400, not 500",
+      "outcome": "passed",
+      "duration_s": 0.098,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_exploratory_findings.py::test_a_huge_employee_id_in_the_url_is_not_found",
+      "title": "TC-EXP-05 | EX-4 | An absurdly large employee ID returns 404, not 500",
+      "outcome": "passed",
+      "duration_s": 0.101,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_exploratory_findings.py::test_employee_id_of_the_wrong_type_in_the_eos_api_is_a_client_error",
+      "title": "TC-EXP-06 | EX-4 | A list as employee_id in the end-of-service API returns 4xx, not 500",
+      "outcome": "passed",
+      "duration_s": 0.104,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_under_five_years_gets_21_days",
+      "title": "TC-LVE-04 | R7 | An employee with under 5 years of service has 21 days",
+      "outcome": "passed",
+      "duration_s": 0.248,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_five_years_of_service_gets_30_days",
+      "title": "TC-LVE-05 | R7 | An employee who completed 5 years (hired 24 Nov 2021) has 30 days",
+      "outcome": "passed",
+      "duration_s": 0.254,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_one_day_short_of_five_years_still_gets_21_days",
+      "title": "TC-LVE-06 | R7 | An employee one day short of 5 years (hired 26 Nov 2021) still has 21 days",
+      "outcome": "passed",
+      "duration_s": 0.269,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_long_serving_employee_gets_30_days",
+      "title": "TC-LVE-07 | R7 | A seeded employee with 6 years of service (Khalid, hired 2020) has 30 days",
+      "outcome": "passed",
+      "duration_s": 0.205,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_valid_request_is_created_as_pending",
+      "title": "TC-LVE-08 | Brief | A valid request is saved as pending with the right working-day count",
+      "outcome": "passed",
+      "duration_s": 0.22,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_end_before_start_is_rejected",
+      "title": "TC-LVE-09 | Brief | An end date before the start date is rejected",
+      "outcome": "passed",
+      "duration_s": 0.11,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_missing_dates_are_rejected",
+      "title": "TC-LVE-10 | Brief | A request with no dates is rejected",
+      "outcome": "passed",
+      "duration_s": 0.108,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_weekend_only_request_is_rejected",
+      "title": "TC-LVE-11 | Brief | A request covering only Friday and Saturday (0 working days) is rejected",
+      "outcome": "passed",
+      "duration_s": 0.176,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_overlapping_requests_are_rejected",
+      "title": "TC-LVE-12 | EX-1 | A second request overlapping an existing one is rejected",
+      "outcome": "passed",
+      "duration_s": 0.241,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_request_above_the_remaining_balance_is_rejected",
+      "title": "TC-LVE-13 | Q2 | A request for far more days than the balance (60 working days) is rejected",
+      "outcome": "passed",
+      "duration_s": 0.109,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_approved_leave_reduces_the_balance",
+      "title": "TC-LVE-14 | Brief | Approving 3 working days reduces the remaining balance by 3",
+      "outcome": "passed",
+      "duration_s": 0.474,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_pending_leave_does_not_reduce_the_balance",
+      "title": "TC-LVE-15 | Brief | A pending request does not change the balance",
+      "outcome": "passed",
+      "duration_s": 0.543,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_rejected_leave_does_not_reduce_the_balance",
+      "title": "TC-LVE-16 | Brief | A rejected request does not change the balance",
+      "outcome": "passed",
+      "duration_s": 0.879,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_manager_can_approve_a_direct_report",
+      "title": "TC-LVE-17 | Brief | A manager can approve a direct report's request",
+      "outcome": "passed",
+      "duration_s": 0.497,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_manager_cannot_approve_someone_elses_team",
+      "title": "TC-LVE-18 | Brief | A manager cannot approve a request from outside their team (HR manager's own leave)",
+      "outcome": "passed",
+      "duration_s": 0.455,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_employee_cannot_approve_leave",
+      "title": "TC-LVE-19 | Brief | An employee login cannot approve leave",
+      "outcome": "passed",
+      "duration_s": 0.481,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_hr_cannot_approve_their_own_leave",
+      "title": "TC-LVE-20 | EX-3 | HR cannot approve their own leave request",
+      "outcome": "passed",
+      "duration_s": 0.467,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_a_decision_cannot_be_reversed",
+      "title": "TC-LVE-21 | EX-1 | An approved request cannot later be rejected",
+      "outcome": "passed",
+      "duration_s": 0.723,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_invalid_decision_value_is_rejected",
+      "title": "TC-LVE-22 | Brief | A decision other than approved or rejected is refused",
+      "outcome": "passed",
+      "duration_s": 0.482,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_decision_on_a_missing_request_is_not_found",
+      "title": "TC-LVE-23 | Brief | Deciding on a request that does not exist returns 404",
+      "outcome": "passed",
+      "duration_s": 0.216,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_admin_can_approve_an_hr_request",
+      "title": "TC-LVE-24 | EX-3 | HR cannot self-approve, so the admin login can approve HR's leave",
+      "outcome": "passed",
+      "duration_s": 0.491,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_manager_cannot_approve_their_own_leave",
+      "title": "TC-LVE-25 | EX-3 | A manager cannot approve their own leave request",
+      "outcome": "passed",
+      "duration_s": 0.467,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_a_rejected_request_does_not_block_the_same_dates",
+      "title": "TC-LVE-26 | EX-1 | After a rejection the employee can ask for the same dates again",
+      "outcome": "passed",
+      "duration_s": 0.729,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_leave_rules.py::test_pending_requests_count_against_what_can_still_be_requested",
+      "title": "TC-LVE-27 | Q2 | Two pending requests of 20 working days each cannot both be made against 30 days (Khalid)",
+      "outcome": "passed",
+      "duration_s": 0.472,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_login_throttle.py::test_repeated_wrong_passwords_are_slowed_or_blocked",
+      "title": "TC-SEC-07 | OWASP | After many wrong passwords in a row, the login is blocked or slowed (HTTP 429)",
+      "outcome": "passed",
+      "duration_s": 0.724,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_login_throttle.py::test_blocking_one_account_does_not_block_other_users",
+      "title": "TC-SEC-09 | BUG-022 | While 'hr' is blocked, another user can still log in",
+      "outcome": "passed",
+      "duration_s": 0.128,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_search_arabic.py::test_english_search_ignores_case",
+      "title": "TC-SRC-01 | Brief | Searching 'omar' finds Omar Hassan",
+      "outcome": "passed",
+      "duration_s": 0.094,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_search_arabic.py::test_partial_english_name_is_found",
+      "title": "TC-SRC-02 | Brief | A partial name ('Shehri') finds Noura Al-Shehri",
+      "outcome": "passed",
+      "duration_s": 0.096,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_search_arabic.py::test_exact_arabic_name_is_found",
+      "title": "TC-SRC-03 | Brief | Searching the exact Arabic name 'عمر' finds Omar Hassan",
+      "outcome": "passed",
+      "duration_s": 0.101,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_search_arabic.py::test_search_with_no_match_returns_nothing",
+      "title": "TC-SRC-04 | Brief | A name that does not exist returns an empty list",
+      "outcome": "passed",
+      "duration_s": 0.099,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_search_arabic.py::test_surrounding_spaces_are_ignored",
+      "title": "TC-SRC-05 | Brief | '  omar  ' with spaces still finds Omar Hassan",
+      "outcome": "passed",
+      "duration_s": 0.098,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_search_arabic.py::test_common_arabic_spelling_variants_are_found[alef-hamza]",
+      "title": "TC-SRC-06 | R-AR | Common Arabic spelling variants still find the person",
+      "outcome": "passed",
+      "duration_s": 0.099,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_search_arabic.py::test_common_arabic_spelling_variants_are_found[ta-marbuta]",
+      "title": "TC-SRC-06 | R-AR | Common Arabic spelling variants still find the person",
+      "outcome": "passed",
+      "duration_s": 0.101,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_search_arabic.py::test_common_arabic_spelling_variants_are_found[tashkeel]",
+      "title": "TC-SRC-06 | R-AR | Common Arabic spelling variants still find the person",
+      "outcome": "passed",
+      "duration_s": 0.102,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_web_security.py::test_login_failure_message_is_the_same_for_wrong_user_and_wrong_password",
+      "title": "TC-SEC-01 | OWASP | The login error does not reveal whether the username exists",
+      "outcome": "passed",
+      "duration_s": 0.108,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_web_security.py::test_session_cookie_is_httponly_and_samesite",
+      "title": "TC-SEC-02 | OWASP | The session cookie is HttpOnly and has a SameSite setting",
+      "outcome": "passed",
+      "duration_s": 0.09,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_web_security.py::test_approval_from_another_website_is_refused",
+      "title": "TC-SEC-03 | OWASP | A leave approval sent from another website (Origin header) is refused",
+      "outcome": "passed",
+      "duration_s": 0.201,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_web_security.py::test_approval_from_the_same_website_still_works",
+      "title": "TC-SEC-08 | BUG-023 | The cross-site check does not block a normal approval made from the app itself",
+      "outcome": "passed",
+      "duration_s": 0.272,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_web_security.py::test_pages_send_basic_security_headers",
+      "title": "TC-SEC-04 | OWASP | Pages send X-Content-Type-Options and clickjacking protection",
+      "outcome": "passed",
+      "duration_s": 0.01,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_web_security.py::test_error_pages_do_not_show_a_stack_trace",
+      "title": "TC-SEC-05 | OWASP | A broken URL returns a plain error without internal details",
+      "outcome": "passed",
+      "duration_s": 0.004,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/api/test_web_security.py::test_search_text_is_not_reflected_unescaped",
+      "title": "TC-SEC-06 | OWASP | A script typed into the search box is shown as text, not run",
+      "outcome": "passed",
+      "duration_s": 0.109,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_hr_login_shows_the_employee_list",
+      "title": "TC-UI-01 | Brief | HR logs in and sees all 8 seeded employees",
+      "outcome": "passed",
+      "duration_s": 0.416,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_wrong_password_shows_an_error_and_stays_on_login",
+      "title": "TC-UI-02 | Brief | A wrong password shows an error and keeps the user on the login page",
+      "outcome": "passed",
+      "duration_s": 0.292,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_employee_menu_hides_hr_and_manager_links",
+      "title": "TC-UI-03 | Brief | An employee does not see Approvals, End of service or Iqama expiry in the menu",
+      "outcome": "passed",
+      "duration_s": 0.381,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_leave_request_and_approval_end_to_end",
+      "title": "TC-UI-04 | Brief | Employee requests 5 working days, the manager approves, the balance drops by 5",
+      "outcome": "passed",
+      "duration_s": 2.318,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_hr_calculates_end_of_service_in_the_browser",
+      "title": "TC-UI-05 | R1,R5 | HR picks Ahmed, resignation on 25 Nov 2026, and sees an award of about 148,784 SAR",
+      "outcome": "passed",
+      "duration_s": 0.662,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_calculator_offers_the_full_award_exceptions",
+      "title": "TC-UI-06 | R6 | The reason list covers force majeure and a woman leaving after marriage or childbirth",
+      "outcome": "passed",
+      "duration_s": 0.488,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_arabic_name_can_be_saved_displayed_and_searched",
+      "title": "TC-UI-07 | Brief | An employee saved with an Arabic name shows the same Arabic text and is found by search",
+      "outcome": "passed",
+      "duration_s": 0.95,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_arabic_text_is_displayed_right_to_left",
+      "title": "TC-UI-08 | R-AR | Arabic names are shown with right-to-left direction",
+      "outcome": "passed",
+      "duration_s": 0.543,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_validation_messages_are_readable_by_a_person",
+      "title": "TC-UI-09 | Usability | A bad salary or date shows a plain message, not a Python error",
+      "outcome": "passed",
+      "duration_s": 0.645,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_form_keeps_typed_values_after_an_error",
+      "title": "TC-UI-10 | Usability | After a validation error the other fields keep what the user typed",
+      "outcome": "passed",
+      "duration_s": 0.665,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_employee_list_fits_a_phone_screen",
+      "title": "TC-UI-11 | Usability | At phone width (375 px) the employee list does not need sideways scrolling",
+      "outcome": "passed",
+      "duration_s": 0.449,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_form_fields_have_labels",
+      "title": "TC-UI-12 | Accessibility | Every visible field on the employee form has a label",
+      "outcome": "passed",
+      "duration_s": 0.489,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_log_out_returns_to_the_login_page",
+      "title": "TC-UI-13 | Brief | Log out returns to the login page",
+      "outcome": "passed",
+      "duration_s": 0.586,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_hr_can_edit_an_existing_employee_without_a_duplicate_id_error",
+      "title": "TC-UI-14 | BUG-013 | Saving an existing employee again is not blocked by the duplicate-ID check",
+      "outcome": "passed",
+      "duration_s": 0.65,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_calculator_result_names_the_reason_and_keeps_the_form",
+      "title": "TC-UI-16 | BUG-029 | After calculating, the result states the reason and date and the form keeps the choices",
+      "outcome": "passed",
+      "duration_s": 0.647,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/ui/test_ui_flows.py::test_edit_page_opens_with_the_current_values",
+      "title": "TC-UI-15 | BUG-028 | HR opens the edit page and sees the employee's current values (page returned 500 in v1.0)",
+      "outcome": "passed",
+      "duration_s": 0.538,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_three_whole_years_without_leap_day",
+      "title": "TC-EOS-01 | R1 | Termination after exactly 3 years pays 1.5 months' wage",
+      "outcome": "passed",
+      "duration_s": 0.007,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_whole_years_are_paid_as_whole_years_even_with_leap_days[2019-03-01-2022-03-01-15000.0]",
+      "title": "TC-EOS-02 | R1,R2 | Exact anniversaries are paid as exact years, whatever leap days fall inside",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_whole_years_are_paid_as_whole_years_even_with_leap_days[2018-07-15-2024-07-15-35000.0]",
+      "title": "TC-EOS-02 | R1,R2 | Exact anniversaries are paid as exact years, whatever leap days fall inside",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_whole_years_are_paid_as_whole_years_even_with_leap_days[2014-03-01-2024-03-01-75000.0]",
+      "title": "TC-EOS-02 | R1,R2 | Exact anniversaries are paid as exact years, whatever leap days fall inside",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_six_months_is_paid_in_proportion",
+      "title": "TC-EOS-03 | R2 | Six months of service pays about half of one year's award",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_three_months_in_first_year_is_paid_in_proportion",
+      "title": "TC-EOS-04 | R2 | Three months of service pays about a quarter of one year's award",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_wage_includes_allowances",
+      "title": "TC-EOS-05 | R3 | Housing and transport allowances count toward the wage (10,500 x 0.5 x 2 years)",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_fifteen_years_termination",
+      "title": "TC-EOS-06 | R1 | 15 years: 5 x 5,000 + 10 x 10,000 = 125,000",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_contract_end_pays_the_full_formula",
+      "title": "TC-EOS-07 | R1 | Contract end is paid like termination (no resignation reduction)",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_zero_service_pays_nothing",
+      "title": "TC-EOS-08 | R1 | Last day equals hire day pays zero",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_award_has_at_most_two_decimals",
+      "title": "TC-EOS-09 | R1 | Amounts are rounded to halalas (2 decimals)",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_end_date_before_hire_date_is_rejected",
+      "title": "TC-EOS-10 | - | A last day before the hire date is rejected",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_unknown_reason_is_rejected",
+      "title": "TC-EOS-11 | - | An unknown leaving reason is rejected",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_resignation_one_day_before_two_years_pays_nothing",
+      "title": "TC-EOS-12 | R4 | Resignation one day short of 2 years pays nothing",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_resignation_after_one_year_eleven_months_pays_nothing",
+      "title": "TC-EOS-13 | R4 | Resignation after 1 year 11 months pays nothing",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_resignation_at_exactly_two_years_pays_one_third",
+      "title": "TC-EOS-14 | R4 | Resignation at exactly 2 years pays one third (1/3 of 10,000)",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_resignation_at_three_years_pays_one_third",
+      "title": "TC-EOS-15 | R4 | Resignation at 3 years pays one third (1/3 of 15,000)",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_resignation_at_four_years_eleven_months_pays_one_third",
+      "title": "TC-EOS-16 | R4 | Resignation at 4 years 11 months pays one third",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_resignation_at_exactly_five_years_pays_one_third",
+      "title": "TC-EOS-17 | R4 | Resignation at exactly 5 years is still in the 2-to-5 band: one third of 25,000",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_resignation_just_after_five_years_pays_two_thirds",
+      "title": "TC-EOS-18 | R4 | Resignation at 5 years 1 month pays two thirds",
+      "outcome": "passed",
+      "duration_s": 0.002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_resignation_at_nine_years_eleven_months_pays_two_thirds",
+      "title": "TC-EOS-19 | R4 | Resignation at 9 years 11 months pays two thirds",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_resignation_at_ten_years_pays_the_full_award",
+      "title": "TC-EOS-20 | R5 | Resignation at 10 years pays the full award (assumption R5)",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_force_majeure_resignation_pays_full_award_even_under_two_years",
+      "title": "TC-EOS-26 | R6 | Resignation because of force majeure at 1 year pays the full formula (5,000)",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_marriage_or_childbirth_resignation_pays_full_award",
+      "title": "TC-EOS-27 | R6 | A woman resigning within 6 months of marriage or 3 months of childbirth at 3 years pays 15,000",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_every_listed_reason_can_be_calculated",
+      "title": "TC-EOS-28 | R1 | Every reason offered by the calculator is accepted",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_eos_calculation.py::test_hire_on_29_february_counts_28_february_as_the_anniversary",
+      "title": "TC-EOS-29 | R2 | Hired 29 Feb 2020, leaving 28 Feb 2025 is exactly 5 years: resignation pays one third of 25,000",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_leave_day_counting.py::test_working_days_skip_the_weekend[start0-end0-5]",
+      "title": "TC-LVE-01 | Brief | Leave counts Sunday to Thursday and skips Friday and Saturday",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_leave_day_counting.py::test_working_days_skip_the_weekend[start1-end1-1]",
+      "title": "TC-LVE-01 | Brief | Leave counts Sunday to Thursday and skips Friday and Saturday",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_leave_day_counting.py::test_working_days_skip_the_weekend[start2-end2-10]",
+      "title": "TC-LVE-01 | Brief | Leave counts Sunday to Thursday and skips Friday and Saturday",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_leave_day_counting.py::test_working_days_skip_the_weekend[start3-end3-2]",
+      "title": "TC-LVE-01 | Brief | Leave counts Sunday to Thursday and skips Friday and Saturday",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_leave_day_counting.py::test_a_weekend_day_counts_as_zero[day0]",
+      "title": "TC-LVE-02 | Brief | A Friday or a Saturday on its own is zero working days",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_leave_day_counting.py::test_a_weekend_day_counts_as_zero[day1]",
+      "title": "TC-LVE-02 | Brief | A Friday or a Saturday on its own is zero working days",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_leave_day_counting.py::test_a_range_across_a_year_end",
+      "title": "TC-LVE-03 | Brief | 27 Dec 2026 (Sun) to 7 Jan 2027 (Thu) is 10 working days",
+      "outcome": "passed",
+      "duration_s": 0.0,
+      "message": ""
+    }
+  ]
+}
