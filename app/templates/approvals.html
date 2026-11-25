@@ -2,7 +2,7 @@
 {% block title %}Approvals – SimpleHR KSA{% endblock %}
 {% block content %}
 <h1>Leave approvals</h1>
-<table data-testid="approvals-table">
+<div class="table-wrap"><table data-testid="approvals-table">
   <thead><tr><th>ID</th><th>Employee</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th>Action</th></tr></thead>
   <tbody>
   {% for r in requests %}
@@ -18,5 +18,5 @@
     <tr><td colspan="7">Nothing to approve</td></tr>
   {% endfor %}
   </tbody>
-</table>
+</table></div>
 {% endblock %}

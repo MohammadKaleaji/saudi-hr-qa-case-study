@@ -3,18 +3,18 @@
 {% block content %}
 <h1>Employees</h1>
 <form method="get" class="inline">
-  <input name="q" id="search" value="{{ q }}" placeholder="Search by name (English or Arabic)">
+  <input name="q" id="search" dir="auto" value="{{ q }}" placeholder="Search by name (English or Arabic)">
   <button type="submit" id="search-button">Search</button>
   {% if user.role in ('hr', 'admin') %}<a class="button" href="/employees/new" id="add-employee">Add employee</a>{% endif %}
 </form>
-<table data-testid="employee-table">
+<div class="table-wrap"><table data-testid="employee-table">
   <thead><tr><th>ID</th><th>Name</th><th>Arabic name</th><th>Title</th><th>Department</th></tr></thead>
   <tbody>
   {% for e in employees %}
     <tr data-testid="employee-row">
       <td>{{ e.id }}</td>
       <td><a href="/employees/{{ e.id }}">{{ e.name_en }}</a></td>
-      <td lang="ar">{{ e.name_ar }}</td>
+      <td lang="ar" dir="rtl">{{ e.name_ar }}</td>
       <td>{{ e.job_title }}</td>
       <td>{{ e.department }}</td>
     </tr>
@@ -22,5 +22,5 @@
     <tr><td colspan="5" data-testid="no-results">No employees found</td></tr>
   {% endfor %}
   </tbody>
-</table>
+</table></div>
 {% endblock %}

@@ -7,7 +7,7 @@ header a:hover { text-decoration: underline; }
 .brand small { font-weight: 400; opacity: .7; }
 nav { display: flex; align-items: center; flex: 1; flex-wrap: wrap; }
 .who { margin-left: auto; font-size: 14px; }
-main { max-width: 980px; margin: 24px auto; padding: 0 24px; }
+main { max-width: 980px; margin: 24px auto; padding: 0 16px; }
 h1 { font-size: 24px; margin: 0 0 16px; }
 .card { background: #fff; border: 1px solid #dde3e8; border-radius: 8px; padding: 16px; margin: 12px 0; }
 .narrow { max-width: 420px; }
@@ -15,9 +15,10 @@ label { display: block; margin-bottom: 10px; font-size: 14px; }
 input:not([type=checkbox]), select { display: block; width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #b9c3cc; border-radius: 6px; font: inherit; }
 button, .button { background: #0b6b4d; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font: inherit; cursor: pointer; text-decoration: none; display: inline-block; }
 button.reject { background: #a33; }
-form.inline { display: inline-flex; gap: 8px; align-items: center; }
-form.inline input { width: 280px; margin: 0; }
-table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 14px; }
+form.inline { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+form.inline input { width: 100%; max-width: 280px; margin: 0; }
+.table-wrap { overflow-x: auto; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5eaee; font-size: 14px; }
 th { background: #eef2f5; }
 dl { display: grid; grid-template-columns: 200px 1fr; gap: 6px 12px; }

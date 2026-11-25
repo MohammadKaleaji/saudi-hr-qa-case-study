@@ -2,7 +2,7 @@
 {% block title %}{{ emp.name_en }} – SimpleHR KSA{% endblock %}
 {% block content %}
 <h1 data-testid="employee-name">{{ emp.name_en }}</h1>
-<p lang="ar" class="arabic" data-testid="employee-name-ar">{{ emp.name_ar }}</p>
+<p lang="ar" dir="rtl" class="arabic" data-testid="employee-name-ar">{{ emp.name_ar }}</p>
 <dl class="card">
   <dt>ID / Iqama number</dt><dd data-testid="national-id">{{ emp.national_id }}</dd>
   <dt>Nationality</dt><dd>{{ 'Saudi' if emp.is_saudi else 'Non-Saudi' }}</dd>

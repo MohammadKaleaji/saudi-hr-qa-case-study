@@ -4,7 +4,7 @@
 <h1>{{ title }}</h1>
 <form method="post" class="card" id="employee-form">
   <label>Name (English) <input name="name_en" id="name_en" value="{{ emp.get('name_en', '') }}"></label>
-  <label>Name (Arabic) <input name="name_ar" id="name_ar" value="{{ emp.get('name_ar', '') or '' }}"></label>
+  <label>Name (Arabic) <input name="name_ar" id="name_ar" lang="ar" dir="rtl" value="{{ emp.get('name_ar', '') or '' }}"></label>
   <label>ID or Iqama number (10 digits) <input name="national_id" id="national_id" value="{{ emp.get('national_id', '') }}"></label>
   <label><input type="checkbox" name="is_saudi" id="is_saudi" value="1" {% if emp.get('is_saudi', 1) in (1, '1', 'on', True) %}checked{% endif %}> Saudi national</label>
   <label>Hire date <input type="date" name="hire_date" id="hire_date" value="{{ emp.get('hire_date', '') }}"></label>
