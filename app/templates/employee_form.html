@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} – SimpleHR KSA{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post" class="card" id="employee-form">
+  <label>Name (English) <input name="name_en" id="name_en" value="{{ emp.get('name_en', '') }}"></label>
+  <label>Name (Arabic) <input name="name_ar" id="name_ar" value="{{ emp.get('name_ar', '') or '' }}"></label>
+  <label>ID or Iqama number (10 digits) <input name="national_id" id="national_id" value="{{ emp.get('national_id', '') }}"></label>
+  <label><input type="checkbox" name="is_saudi" id="is_saudi" value="1" {% if emp.get('is_saudi', 1) in (1, '1', 'on', True) %}checked{% endif %}> Saudi national</label>
+  <label>Hire date <input type="date" name="hire_date" id="hire_date" value="{{ emp.get('hire_date', '') }}"></label>
+  <label>Job title <input name="job_title" id="job_title" value="{{ emp.get('job_title', '') or '' }}"></label>
+  <label>Department <input name="department" id="department" value="{{ emp.get('department', '') or '' }}"></label>
+  <label>Line manager (employee ID) <input name="manager_id" id="manager_id" value="{{ emp.get('manager_id', '') or '' }}"></label>
+  <label>Basic salary (SAR) <input name="basic_salary" id="basic_salary" value="{{ emp.get('basic_salary', '') }}"></label>
+  <label>Housing allowance (SAR) <input name="housing_allowance" id="housing_allowance" value="{{ emp.get('housing_allowance', '') }}"></label>
+  <label>Transport allowance (SAR) <input name="transport_allowance" id="transport_allowance" value="{{ emp.get('transport_allowance', '') }}"></label>
+  <label>Iqama expiry (non-Saudi) <input type="date" name="iqama_expiry" id="iqama_expiry" value="{{ emp.get('iqama_expiry', '') or '' }}"></label>
+  <button type="submit" id="save-employee">Save</button>
+</form>
+{% endblock %}

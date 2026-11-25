@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ emp.name_en }} – SimpleHR KSA{% endblock %}
+{% block content %}
+<h1 data-testid="employee-name">{{ emp.name_en }}</h1>
+<p lang="ar" class="arabic" data-testid="employee-name-ar">{{ emp.name_ar }}</p>
+<dl class="card">
+  <dt>ID / Iqama number</dt><dd data-testid="national-id">{{ emp.national_id }}</dd>
+  <dt>Nationality</dt><dd>{{ 'Saudi' if emp.is_saudi else 'Non-Saudi' }}</dd>
+  <dt>Hire date</dt><dd data-testid="hire-date">{{ emp.hire_date }}</dd>
+  <dt>Job title</dt><dd>{{ emp.job_title }}</dd>
+  <dt>Department</dt><dd>{{ emp.department }}</dd>
+  <dt>Line manager</dt><dd>{{ manager.name_en if manager else '—' }}</dd>
+  {% if not emp.is_saudi %}<dt>Iqama expiry</dt><dd data-testid="iqama-expiry">{{ emp.iqama_expiry or '—' }}</dd>{% endif %}
+  {% if show_salary %}
+  <dt>Basic salary</dt><dd data-testid="basic-salary">{{ emp.basic_salary }}</dd>
+  <dt>Housing allowance</dt><dd>{{ emp.housing_allowance }}</dd>
+  <dt>Transport allowance</dt><dd>{{ emp.transport_allowance }}</dd>
+  {% endif %}
+</dl>
+{% if user.role in ('hr', 'admin') %}<a class="button" href="/employees/{{ emp.id }}/edit" id="edit-employee">Edit</a>{% endif %}
+{% endblock %}

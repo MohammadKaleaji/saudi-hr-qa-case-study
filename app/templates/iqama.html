@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Iqama expiry – SimpleHR KSA{% endblock %}
+{% block content %}
+<h1>Iqama expiring within 90 days</h1>
+<table data-testid="iqama-table">
+  <thead><tr><th>Employee</th><th>Iqama number</th><th>Expires</th></tr></thead>
+  <tbody>
+  {% for e in employees %}
+    <tr data-testid="iqama-row"><td>{{ e.name_en }}</td><td>{{ e.national_id }}</td><td>{{ e.iqama_expiry }}</td></tr>
+  {% else %}
+    <tr><td colspan="3">No Iqama expires in the next 90 days</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

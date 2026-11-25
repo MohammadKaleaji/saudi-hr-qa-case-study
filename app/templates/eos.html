@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}End of service – SimpleHR KSA{% endblock %}
+{% block content %}
+<h1>End-of-service calculator</h1>
+<form method="post" class="card narrow" id="eos-form">
+  <label>Employee
+    <select name="employee_id" id="employee_id">
+      <option value="">Choose…</option>
+      {% for e in employees %}<option value="{{ e.id }}">{{ e.name_en }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Last working day <input type="date" name="end_date" id="end_date"></label>
+  <label>Reason
+    <select name="reason" id="reason">
+      <option value="termination">Termination by employer</option>
+      <option value="contract_end">Contract ended</option>
+      <option value="resignation">Resignation</option>
+    </select>
+  </label>
+  <button type="submit" id="calculate">Calculate</button>
+</form>
+{% if result %}
+<div class="card result" data-testid="eos-result">
+  <h2>{{ result.name }}</h2>
+  <p>Years of service: <span data-testid="eos-years">{{ result.years_of_service }}</span></p>
+  <p>Monthly wage used: <span data-testid="eos-wage">{{ result.monthly_wage }}</span> SAR</p>
+  <p>Award: <strong data-testid="eos-award">{{ '%.2f'|format(result.award) }}</strong> SAR</p>
+</div>
+{% endif %}
+{% endblock %}

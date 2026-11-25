@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Approvals – SimpleHR KSA{% endblock %}
+{% block content %}
+<h1>Leave approvals</h1>
+<table data-testid="approvals-table">
+  <thead><tr><th>ID</th><th>Employee</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for r in requests %}
+    <tr data-testid="approval-row" data-leave-id="{{ r.id }}">
+      <td>{{ r.id }}</td><td>{{ r.name_en }}</td><td>{{ r.start_date }}</td><td>{{ r.end_date }}</td><td>{{ r.days }}</td>
+      <td data-testid="approval-status">{{ r.status }}</td>
+      <td>
+        <form method="post" action="/leave/{{ r.id }}/approve" class="inline"><button type="submit" class="approve">Approve</button></form>
+        <form method="post" action="/leave/{{ r.id }}/reject" class="inline"><button type="submit" class="reject">Reject</button></form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7">Nothing to approve</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Log in – SimpleHR KSA{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<form method="post" class="card narrow">
+  <label>Username <input name="username" id="username" autocomplete="username"></label>
+  <label>Password <input name="password" id="password" type="password" autocomplete="current-password"></label>
+  <button type="submit" id="login-button">Log in</button>
+</form>
+<p class="hint">Demo logins (localhost only): admin, hr, manager, employee, employee2. Password: Passw0rd!</p>
+{% endblock %}

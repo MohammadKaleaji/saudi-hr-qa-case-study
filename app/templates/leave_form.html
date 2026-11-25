@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Request leave – SimpleHR KSA{% endblock %}
+{% block content %}
+<h1>Request annual leave</h1>
+<form method="post" class="card narrow" id="leave-form">
+  <label>Start date <input type="date" name="start_date" id="start_date"></label>
+  <label>End date <input type="date" name="end_date" id="end_date"></label>
+  <button type="submit" id="submit-leave">Submit request</button>
+</form>
+{% endblock %}

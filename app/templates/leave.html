@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}My leave – SimpleHR KSA{% endblock %}
+{% block content %}
+<h1>My leave</h1>
+{% if balance %}
+<div class="card" data-testid="leave-balance">
+  <strong>Annual leave {{ balance.year }}:</strong>
+  entitlement <span data-testid="entitlement">{{ balance.entitlement }}</span> days,
+  used <span data-testid="used">{{ balance.used }}</span>,
+  remaining <span data-testid="remaining">{{ balance.remaining }}</span>
+</div>
+<a class="button" href="/leave/new" id="new-leave">Request leave</a>
+<table data-testid="leave-table">
+  <thead><tr><th>ID</th><th>From</th><th>To</th><th>Working days</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for r in requests %}
+    <tr data-testid="leave-row"><td>{{ r.id }}</td><td>{{ r.start_date }}</td><td>{{ r.end_date }}</td><td>{{ r.days }}</td><td data-testid="leave-status">{{ r.status }}</td></tr>
+  {% else %}
+    <tr><td colspan="5">No leave requests yet</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>This login is not linked to an employee record.</p>
+{% endif %}
+{% endblock %}
