@@ -2,7 +2,7 @@
 from flask import Blueprint, jsonify, request, session
 from werkzeug.security import check_password_hash
 
-from . import services
+from . import services, throttle
 from .auth import current_user, login_required, roles_required
 from .db import get_db
 
@@ -44,11 +44,17 @@ def login():
     body = json_body()
     if body is None:
         return bad_body()
-    row = get_db().execute("SELECT * FROM users WHERE username = ?", (body.get("username", ""),)).fetchone()
-    if row and check_password_hash(row["password_hash"], body.get("password", "")):
+    ip, username = request.remote_addr, str(body.get("username", ""))
+    wait = throttle.retry_after(ip, username)
+    if wait:
+        return jsonify(error="Too many failed attempts. Try again later."), 429, {"Retry-After": str(wait)}
+    row = get_db().execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+    if row and check_password_hash(row["password_hash"], str(body.get("password", ""))):
+        throttle.clear(ip, username)
         session.clear()
         session["user_id"] = row["id"]
         return jsonify(username=row["username"], role=row["role"])
+    throttle.record_failure(ip, username)
     return jsonify(error="Invalid username or password"), 401
 
 

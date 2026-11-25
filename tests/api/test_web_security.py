@@ -35,6 +35,19 @@ def test_approval_from_another_website_is_refused(server):
     assert r.status_code in (400, 403)
 
 
+def test_approval_from_the_same_website_still_works(server):
+    """TC-SEC-08 | BUG-023 | The cross-site check does not block a normal approval made from the app itself"""
+    leave = server.api("employee2").post(
+        server.url("/api/leave"), json={"start_date": "2029-02-04", "end_date": "2029-02-05"}
+    ).json()
+    r = server.web("manager").post(
+        server.url(f"/leave/{leave['id']}/approve"),
+        headers={"Origin": server.base, "Referer": server.base + "/leave/approvals"},
+        allow_redirects=False,
+    )
+    assert r.status_code == 302
+
+
 def test_pages_send_basic_security_headers(server):
     """TC-SEC-04 | OWASP | Pages send X-Content-Type-Options and clickjacking protection"""
     headers = requests.get(server.url("/login")).headers

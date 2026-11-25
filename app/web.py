@@ -1,7 +1,7 @@
 from flask import Blueprint, abort, flash, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
-from . import rules, services
+from . import rules, services, throttle
 from .auth import current_user, login_required, roles_required
 from .db import get_db
 
@@ -26,13 +26,17 @@ def index():
 @bp.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        row = get_db().execute(
-            "SELECT * FROM users WHERE username = ?", (request.form.get("username", ""),)
-        ).fetchone()
+        ip, username = request.remote_addr, request.form.get("username", "")
+        if throttle.retry_after(ip, username):
+            flash("Too many failed attempts. Try again later.", "error")
+            return render_template("login.html"), 429
+        row = get_db().execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
         if row and check_password_hash(row["password_hash"], request.form.get("password", "")):
+            throttle.clear(ip, username)
             session.clear()
             session["user_id"] = row["id"]
             return redirect(url_for("web.employees"))
+        throttle.record_failure(ip, username)
         flash("Invalid username or password", "error")
     return render_template("login.html")
 
