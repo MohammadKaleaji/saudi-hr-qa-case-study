@@ -179,10 +179,14 @@ def eos():
             try:
                 result = services.calculate_eos(emp, request.form.get("end_date"), request.form.get("reason"))
                 result["name"] = emp["name_en"]
+                result["reason_label"] = rules.EOS_REASONS[result["reason"]]
+                result["end_date"] = request.form.get("end_date")
             except ValueError as exc:
                 flash(str(exc), "error")
     employees_ = db.execute("SELECT id, name_en FROM employees ORDER BY name_en").fetchall()
-    return render_template("eos.html", employees=employees_, result=result, reasons=rules.EOS_REASONS)
+    return render_template(
+        "eos.html", employees=employees_, result=result, reasons=rules.EOS_REASONS, form=request.form
+    )
 
 
 # ----------------------------------------------------------------- iqama report

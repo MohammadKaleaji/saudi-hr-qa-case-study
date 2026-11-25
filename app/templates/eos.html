@@ -6,13 +6,13 @@
   <label>Employee
     <select name="employee_id" id="employee_id">
       <option value="">Choose…</option>
-      {% for e in employees %}<option value="{{ e.id }}">{{ e.name_en }}</option>{% endfor %}
+      {% for e in employees %}<option value="{{ e.id }}" {% if form.get('employee_id') == e.id|string %}selected{% endif %}>{{ e.name_en }}</option>{% endfor %}
     </select>
   </label>
-  <label>Last working day <input type="date" name="end_date" id="end_date"></label>
+  <label>Last working day <input type="date" name="end_date" id="end_date" value="{{ form.get('end_date', '') }}"></label>
   <label>Reason
     <select name="reason" id="reason">
-      {% for key, label in reasons.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+      {% for key, label in reasons.items() %}<option value="{{ key }}" {% if form.get('reason') == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
     </select>
   </label>
   <button type="submit" id="calculate">Calculate</button>
@@ -20,6 +20,8 @@
 {% if result %}
 <div class="card result" data-testid="eos-result">
   <h2>{{ result.name }}</h2>
+  <p>Reason: <span data-testid="eos-reason">{{ result.reason_label }}</span></p>
+  <p>Last working day: <span data-testid="eos-end-date">{{ result.end_date }}</span></p>
   <p>Years of service: <span data-testid="eos-years">{{ result.years_of_service }}</span></p>
   <p>Monthly wage used: <span data-testid="eos-wage">{{ result.monthly_wage }}</span> SAR</p>
   <p>Award: <strong data-testid="eos-award">{{ '%.2f'|format(result.award) }}</strong> SAR</p>

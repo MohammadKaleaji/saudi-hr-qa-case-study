@@ -165,6 +165,21 @@ def test_hr_can_edit_an_existing_employee_without_a_duplicate_id_error(page):
     assert "Senior QA Engineer" in page.content()
 
 
+def test_calculator_result_names_the_reason_and_keeps_the_form(page):
+    """TC-UI-16 | BUG-029 | After calculating, the result states the reason and date and the form keeps the choices"""
+    ui_login(page, "hr")
+    page.goto(page.server.url("/eos"))
+    page.select_option("#employee_id", label="Omar Hassan")
+    page.fill("#end_date", "2023-06-01")
+    page.select_option("#reason", value="resignation_force_majeure")
+    page.click("#calculate")
+    result = page.locator('[data-testid="eos-result"]').inner_text().lower()
+    assert "force majeure" in result and "2023-06-01" in result
+    assert page.input_value("#employee_id") == "3"
+    assert page.input_value("#end_date") == "2023-06-01"
+    assert page.input_value("#reason") == "resignation_force_majeure"
+
+
 def test_edit_page_opens_with_the_current_values(page):
     """TC-UI-15 | BUG-028 | HR opens the edit page and sees the employee's current values (page returned 500 in v1.0)"""
     ui_login(page, "hr")

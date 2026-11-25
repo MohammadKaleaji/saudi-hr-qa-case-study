@@ -228,5 +228,16 @@
     "expected": "The form opens with the employee's current values, so HR can edit and save.",
     "actual": "HTTP 500 (\"'sqlite3.Row object' has no attribute 'get'\"). Confirmed on the unchanged v1.0 tag as well.",
     "impact": "The brief says HR adds and edits employees. Editing was impossible, with no workaround. Found when a guard test for the new duplicate-ID check could not open the page."
+  },
+  {
+    "id": "BUG-029", "title": "The end-of-service result does not say which reason or date it is for, and the form resets",
+    "severity": "Low", "area": "Usability", "tests": ["TC-UI-16"],
+    "found_by": "Evidence review (spotted while capturing the after-fix screenshot of BUG-003)",
+    "found_after_baseline": true,
+    "steps": "As HR, calculate an end-of-service award, for example for Omar Hassan with reason 'force majeure'.",
+    "expected": "The result names the reason and last working day, and the form keeps the chosen values so HR can change one input and recalculate.",
+    "actual": "The result shows only the name, years, wage and award. The form is cleared back to its defaults.",
+    "impact": "HR cannot tell which scenario a number belongs to, and printing or copying it loses that context. A mistake here is a wrong payout.",
+    "evidence": "evidence/BUG-003-after.png"
   }
 ]
