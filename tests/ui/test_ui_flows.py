@@ -163,3 +163,12 @@ def test_hr_can_edit_an_existing_employee_without_a_duplicate_id_error(page):
     page.click("#save-employee")
     assert page.locator('[data-testid="flash"]').inner_text().startswith("Employee saved")
     assert "Senior QA Engineer" in page.content()
+
+
+def test_edit_page_opens_with_the_current_values(page):
+    """TC-UI-15 | BUG-028 | HR opens the edit page and sees the employee's current values (page returned 500 in v1.0)"""
+    ui_login(page, "hr")
+    response = page.goto(page.server.url("/employees/3/edit"))
+    assert response.status == 200
+    assert page.input_value("#name_en") == "Omar Hassan"
+    assert page.input_value("#name_ar") == "عمر حسن"

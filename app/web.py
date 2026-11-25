@@ -99,7 +99,7 @@ def employee_edit(employee_id):
             return render_template("employee_form.html", emp=request.form, title="Edit employee")
         flash("Employee saved", "ok")
         return redirect(url_for("web.employee_detail", employee_id=employee_id))
-    return render_template("employee_form.html", emp=emp, title="Edit employee")
+    return render_template("employee_form.html", emp=dict(emp), title="Edit employee")
 
 
 # ---------------------------------------------------------------------- leave

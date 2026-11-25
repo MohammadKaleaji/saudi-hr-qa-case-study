@@ -218,5 +218,15 @@
     "actual": "The page is 117 px wider than the screen; the Add employee button is cut off.",
     "impact": "HR staff and managers use phones.",
     "evidence": "evidence/BUG-027-before.png"
+  },
+  {
+    "id": "BUG-028", "title": "The Edit employee page crashes (HTTP 500) for HR",
+    "severity": "High", "area": "Employee records", "tests": ["TC-UI-14", "TC-UI-15"],
+    "found_by": "Fix verification (a coverage gap in the baseline suite: no baseline test opened this page)",
+    "found_after_baseline": true,
+    "steps": "Log in as HR and open /employees/3/edit.",
+    "expected": "The form opens with the employee's current values, so HR can edit and save.",
+    "actual": "HTTP 500 (\"'sqlite3.Row object' has no attribute 'get'\"). Confirmed on the unchanged v1.0 tag as well.",
+    "impact": "The brief says HR adds and edits employees. Editing was impossible, with no workaround. Found when a guard test for the new duplicate-ID check could not open the page."
   }
 ]
