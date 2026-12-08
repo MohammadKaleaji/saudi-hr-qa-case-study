@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=794">
+<title>Where Saudi HR software breaks</title><style>
+:root { --ink:#0b0b0b; --ink2:#52514e; --muted:#898781; --rule:#e1e0d9; --blue:#1c5cab; --orange:#eb6834; --card:#f6f6f3; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); font-size: 9pt; line-height: 1.38;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 13mm 14mm 10mm; position: relative; overflow: hidden; }
+.eyebrow { font-size: 7.5pt; font-weight: 700; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--blue);
+           border-bottom: 1.5pt solid var(--ink); padding-bottom: 2.6mm; }
+h1 { font-size: 26pt; line-height: 1.07; margin: 5mm 0 2.6mm; font-weight: 800; letter-spacing: -.4pt; max-width: 170mm; }
+h1 em { font-style: normal; color: var(--blue); }
+.lead { font-size: 10.6pt; line-height: 1.46; color: var(--ink2); margin: 0 0 5mm; max-width: 168mm; }
+.lead b { color: var(--ink); }
+h2 { font-size: 8.6pt; margin: 0 0 2mm; font-weight: 800; text-transform: uppercase; letter-spacing: .9pt; }
+.hero { display: grid; grid-template-columns: 119mm 1fr; gap: 6mm; align-items: start; }
+.chartbox h3 { font-size: 9.2pt; margin: 0 0 .5mm; }
+.chartbox .cap { font-size: 7.6pt; color: var(--muted); margin: 0 0 1mm; }
+.chartbox svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 1mm 4.2mm; font-size: 7.4pt; color: var(--ink2); margin-top: 1.2mm; }
+.legend span { display: inline-flex; align-items: center; gap: 1.5mm; }
+.legend i { display: inline-block; flex: none; }
+.lg-full { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); border: 2px solid var(--blue); }
+.lg-open { width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 2px solid var(--blue); }
+.lg-dia { width: 8px; height: 8px; background: var(--orange); border: 1.2px solid var(--ink); transform: rotate(45deg); margin: 0 1px; }
+.lg-dash { width: 16px; border-top: 2.4px dashed var(--blue); }
+.tiles h2 { margin-bottom: 2.4mm; }
+.tile { border-inline-start: 1.4mm solid var(--blue); background: var(--card); border-start-end-radius: 2mm; border-end-end-radius: 2mm;
+        padding: 2.4mm 3mm 2.6mm; margin-bottom: 2.6mm; }
+.tile .k { font-size: 7.2pt; font-weight: 700; letter-spacing: .6pt; text-transform: uppercase; color: var(--muted); }
+.tile .sw { font-size: 13.5pt; font-weight: 800; line-height: 1.15; margin: .4mm 0 1mm; letter-spacing: -.2pt; }
+.tile .sw span { color: var(--blue); }
+.tile p { margin: 0; font-size: 7.9pt; color: var(--ink2); line-height: 1.36; }
+.tile p b { color: var(--ink); }
+.bug { display: inline-block; direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-size: 6.8pt; font-weight: 800;
+       letter-spacing: .3pt; color: var(--ink); }
+.tile .bug { border: .7pt solid var(--ink); border-radius: 1mm; padding: 0 1.1mm; margin-inline-end: 1mm; vertical-align: 1px; }
+.sec { margin-top: 4.4mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+th { text-align: start; font-size: 7pt; text-transform: uppercase; letter-spacing: .7pt; color: var(--muted); padding: 0 0 1.3mm; padding-inline-end: 3mm; font-weight: 700; }
+td { vertical-align: top; text-align: start; padding: 1.25mm 0; padding-inline-end: 3mm; border-top: .5pt solid var(--rule); color: var(--ink2); }
+td:first-child { width: 33mm; font-weight: 700; color: var(--ink); }
+td:nth-child(2) { width: 76mm; }
+.foot { position: absolute; left: 14mm; right: 14mm; bottom: 9mm; display: grid; grid-template-columns: 1fr 66mm; gap: 6mm;
+        align-items: center; border-top: 1.5pt solid var(--ink); padding-top: 3mm; }
+.foot .small { font-size: 7pt; color: var(--ink2); line-height: 1.42; }
+.foot .small b { color: var(--ink); }
+.qrbox { display: flex; gap: 2.6mm; align-items: center; }
+.qrbox svg { width: 19mm; height: 19mm; display: block; flex: none; }
+.qrbox .u { font-size: 7pt; color: var(--ink2); line-height: 1.38; overflow-wrap: anywhere; }
+.qrbox .u b { color: var(--ink); display: block; font-size: 7.6pt; }
+.qrbox .u bdi { display: block; direction: ltr; text-align: start; }
+/* Arabic: no letter-spacing or capitals (they break joined letters), a little more size and air */
+[lang=ar] * { letter-spacing: 0 !important; text-transform: none !important; }
+[lang=ar] body { font-size: 9.4pt; line-height: 1.45; }
+[lang=ar] h1 { font-size: 22pt; line-height: 1.2; margin: 4mm 0 2mm; }
+[lang=ar] .lead { font-size: 10.2pt; line-height: 1.55; margin-bottom: 4mm; }
+[lang=ar] .eyebrow { font-size: 8.2pt; padding-bottom: 2.2mm; }
+[lang=ar] h2 { font-size: 9.6pt; }
+[lang=ar] .hero { grid-template-columns: 108mm 1fr; gap: 5mm; }
+[lang=ar] .chartbox h3 { font-size: 9.8pt; }
+[lang=ar] .chartbox .cap { font-size: 8pt; }
+[lang=ar] .legend { font-size: 7.8pt; }
+[lang=ar] .tile { padding: 2mm 2.6mm 2.2mm; margin-bottom: 2.2mm; }
+[lang=ar] .tile .k { font-size: 7.8pt; }
+[lang=ar] .tile .sw { font-size: 12.5pt; }
+[lang=ar] .tile p { font-size: 8.1pt; line-height: 1.42; }
+[lang=ar] .sec { margin-top: 3.4mm; }
+[lang=ar] table { font-size: 8.3pt; }
+[lang=ar] th { font-size: 7.8pt; }
+[lang=ar] td { line-height: 1.38; padding-top: 1mm; padding-bottom: 1mm; }
+[lang=ar] td:first-child { width: 31mm; }
+[lang=ar] td:nth-child(2) { width: 78mm; }
+[lang=ar] .foot .small { font-size: 7.3pt; line-height: 1.5; }
+[lang=ar] .qrbox .u { font-size: 7.2pt; }
+[lang=ar] .qrbox .u b { font-size: 8pt; }
+
+@media screen { html, body { background: #e9e8e2; } .page { margin: 0 auto 28px; box-shadow: 0 1px 10px rgba(0,0,0,.2); }
+  .bar { width: 210mm; margin: 0 auto; padding: 12px 2px; display: flex; justify-content: space-between; align-items: center;
+         font-size: 14px; } .bar a { color: #1c5cab; font-weight: 700; text-decoration: none; } .bar a:hover { text-decoration: underline; } }
+@media print { .bar { display: none; } }
+</style><meta name="description" content="A one-page test map: three Saudi payroll rules change on an employee's fifth anniversary, and what failed when a small HR system was tested against them."><meta property="og:type" content="article"><meta property="og:title" content="Where Saudi HR software breaks"><meta property="og:description" content="A one-page test map: three Saudi payroll rules change on an employee's fifth anniversary, and what failed when a small HR system was tested against them."><meta property="og:image" content="https://mohammadkaleaji.github.io/saudi-hr-qa-case-study/field-note/where-saudi-hr-software-breaks.png"><meta name="twitter:card" content="summary_large_image"></head><body><div class="bar"><a href="field-note/where-saudi-hr-software-breaks.pdf">Download PDF</a><a href="ar.html" lang="ar">العربية</a></div>
+<div class="page">
+  <div class="eyebrow">Field note &nbsp;·&nbsp; Saudi HR software &nbsp;·&nbsp; Test map</div>
+  <h1>Where Saudi HR software breaks:<br><em>the fifth anniversary</em></h1>
+  <p class="lead">On an employee's fifth anniversary, <b>three payroll rules change on the same day</b>. A system that is one day off, or one leap day off, pays the wrong amount. Below is the map of those edges, and what actually failed when a small HR system was tested against them.</p>
+
+  <div class="hero">
+    <div class="chartbox">
+      <h2>The edge, drawn</h2>
+      <h3>How much of the end-of-service award a resignation pays</h3>
+      <p class="cap">Share of the full award, by years of service. Drawn from the system's own rules code.</p>
+      <svg viewBox="0 0 480 262" role="img" aria-labelledby="ct cd" xmlns="http://www.w3.org/2000/svg" style="direction:ltr"><title id="ct">Share of the end-of-service award paid on resignation, by years of service</title><desc id="cd">Pays nothing under 2 years, one third from 2 to 5 years inclusive, two thirds above 5 and under 10 years, and all of it from 10 years (assumed). Version 1.0 paid two thirds at exactly 5 years.</desc><line x1="52" y1="222.0" x2="466" y2="222.0" stroke="#e1e0d9" stroke-width="1"/><text x="43" y="225.6" text-anchor="end" font-size="11" fill="#52514e">0</text><line x1="52" y1="157.3" x2="466" y2="157.3" stroke="#e1e0d9" stroke-width="1"/><text x="43" y="160.9" text-anchor="end" font-size="11" fill="#52514e">⅓</text><line x1="52" y1="92.7" x2="466" y2="92.7" stroke="#e1e0d9" stroke-width="1"/><text x="43" y="96.3" text-anchor="end" font-size="11" fill="#52514e">⅔</text><line x1="52" y1="28.0" x2="466" y2="28.0" stroke="#e1e0d9" stroke-width="1"/><text x="43" y="31.6" text-anchor="end" font-size="11" fill="#52514e">all</text><line x1="121.0" y1="22" x2="121.0" y2="222.0" stroke="#bdbcb5" stroke-width="1" stroke-dasharray="2 3"/><line x1="224.5" y1="22" x2="224.5" y2="222.0" stroke="#bdbcb5" stroke-width="1" stroke-dasharray="2 3"/><line x1="397.0" y1="22" x2="397.0" y2="222.0" stroke="#bdbcb5" stroke-width="1" stroke-dasharray="2 3"/><text x="52.0" y="239.0" text-anchor="middle" font-size="11" font-weight="400" fill="#52514e">0</text><text x="121.0" y="239.0" text-anchor="middle" font-size="12" font-weight="700" fill="#0b0b0b">2</text><text x="224.5" y="239.0" text-anchor="middle" font-size="12" font-weight="700" fill="#0b0b0b">5</text><text x="397.0" y="239.0" text-anchor="middle" font-size="12" font-weight="700" fill="#0b0b0b">10</text><text x="466.0" y="239.0" text-anchor="middle" font-size="11" font-weight="400" fill="#52514e">12</text><text x="259.0" y="257" text-anchor="middle" font-size="11" fill="#52514e">Years of service</text><line x1="52.0" y1="222.0" x2="121.0" y2="222.0" stroke="#1c5cab" stroke-width="2.8" stroke-linecap="round"/><line x1="121.0" y1="157.3" x2="224.5" y2="157.3" stroke="#1c5cab" stroke-width="2.8" stroke-linecap="round"/><line x1="224.5" y1="92.7" x2="397.0" y2="92.7" stroke="#1c5cab" stroke-width="2.8" stroke-linecap="round"/><line x1="397.0" y1="28.0" x2="466.0" y2="28.0" stroke="#1c5cab" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="6 4"/><circle cx="121.0" cy="222.0" r="4.6" fill="#ffffff" stroke="#1c5cab" stroke-width="2"/><circle cx="121.0" cy="157.3" r="4.6" fill="#1c5cab" stroke="#1c5cab" stroke-width="2"/><circle cx="224.5" cy="157.3" r="4.6" fill="#1c5cab" stroke="#1c5cab" stroke-width="2"/><circle cx="224.5" cy="92.7" r="4.6" fill="#ffffff" stroke="#1c5cab" stroke-width="2"/><circle cx="397.0" cy="92.7" r="4.6" fill="#ffffff" stroke="#1c5cab" stroke-width="2"/><circle cx="397.0" cy="28.0" r="4.6" fill="#1c5cab" stroke="#1c5cab" stroke-width="2"/><text x="86.5" y="213.0" text-anchor="middle" font-size="11" fill="#52514e">pays nothing</text><text x="172.8" y="148.3" text-anchor="middle" font-size="11" fill="#52514e">pays ⅓</text><text x="310.8" y="83.7" text-anchor="middle" font-size="11" fill="#52514e">pays ⅔</text><text x="466.0" y="19.0" text-anchor="end" font-size="11" fill="#52514e">pays all (assumed)</text><path d="M230.5,86.7 L254.5,56.7 L264.5,56.7" fill="none" stroke="#0b0b0b" stroke-width="1"/><path d="M224.5,84.7 L232.5,92.7 L224.5,100.7 L216.5,92.7 Z" fill="#eb6834" stroke="#0b0b0b" stroke-width="1.3"/><text x="270.5" y="52.7" font-size="11" font-weight="700" fill="#0b0b0b">v1.0 paid 16,684.93 SAR here,</text><text x="270.5" y="66.7" font-size="11" fill="#0b0b0b">at exactly 5 years of service.</text><text x="238.5" y="161.3" font-size="11" font-weight="700" fill="#0b0b0b">Correct: ⅓ = 8,333.33 SAR</text><text x="238.5" y="175.3" font-size="11" fill="#52514e">(monthly wage 10,000 SAR)</text></svg>
+      <div class="legend">
+        <span><i class="lg-full"></i>this day is in the step</span>
+        <span><i class="lg-open"></i>it is in the next step</span>
+        <span><i class="lg-dia"></i>what v1.0 paid</span>
+        <span><i class="lg-dash"></i>assumed</span>
+      </div>
+    </div>
+    <div class="tiles">
+      <h2>Three rules, one day</h2>
+      <div class="tile"><div class="k">End-of-service rate</div><div class="sw">½ <span>→</span> 1 month</div><p>of wage for each year after year 5. v1.0 counted years as days ÷ 365, so three exact years paid <b>15,013.70</b> instead of <b>15,000.00</b> SAR. <span class="bug">BUG-001</span></p></div><div class="tile"><div class="k">Resignation pays</div><div class="sw">⅓ <span>→</span> ⅔</div><p>of the award. v1.0 paid the higher tier on the fifth anniversary itself: <b>twice</b> the right amount. <span class="bug">BUG-002</span></p></div><div class="tile"><div class="k">Annual leave</div><div class="sw">21 <span>→</span> 30 days</div><p>v1.0 gave 21 days to everyone, however long they had served. <span class="bug">BUG-004</span></p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Seven more places to look</h2>
+    <table>
+      <tr><th>Where</th><th>The edge to test</th><th>What happened in v1.0</th></tr>
+      <tr><td>Full-award resignations</td><td>Force majeure. A woman leaving within 6 months of marriage or 3 months of childbirth.</td><td>The option did not exist <span class="bug">BUG-003</span></td></tr><tr><td>Leave requests</td><td>Overlapping dates, zero working days, far above the balance, approving your own request.</td><td>All four were accepted <span class="bug">BUG-005 to 008</span></td></tr><tr><td>Saudi ID and Iqama</td><td>Exactly 10 digits, starting 1 (citizen) or 2 (resident). No duplicates. Iqama expiry for non-Saudis. Arabic-Indic digits <span dir="rtl" lang="ar">١٢٣</span>.</td><td>None of it was checked <span class="bug">BUG-011 to 013, 016</span></td></tr><tr><td>Money fields</td><td>A negative salary. The text <b>nan</b>. The text <b>inf</b>.</td><td>nan crashed the server; a negative salary was saved <span class="bug">BUG-014, 018</span></td></tr><tr><td>Arabic</td><td>Search for <span dir="rtl" lang="ar">أحمد</span> and <span dir="rtl" lang="ar">احمد</span> (same name). Right-to-left display.</td><td>The variant found nobody; names ran left to right <span class="bug">BUG-017, 026</span></td></tr><tr><td>Login and cross-site</td><td>15 wrong passwords in a row. A form posted from another website.</td><td>No limit; the request was accepted <span class="bug">BUG-022, 023</span></td></tr><tr><td>Unclear rules</td><td>Is leave counted in calendar or working days? What does a resignation after 10 years pay?</td><td>Raised as open questions, not guessed <span class="bug">Q1 to Q5</span></td></tr>
+    </table>
+  </div>
+
+  <div class="foot">
+    <div class="small"><b>How this was made.</b> A small fictional HR system, SimpleHR KSA, was tested with 142 automated checks. 29 defects were found, fixed and retested. Rules come from the official HRSD pages on end-of-service, annual leave and working hours (hrsd.gov.sa, knowledge-centre articles 317, 321, 312). This is a QA reading, not legal advice. <b>Assumed:</b> the full award on resignation after 10 years. The HRSD page does not say. The demo and its tests were built with AI-assisted tools (Claude Code).</div>
+    <div class="qrbox"><svg width="140" height="140" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#0b0b0b" d="M1 1.5h7m5 0h2m2 0h1m1 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m4 0h1m1 0h6m1 0h2m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m3 0h4m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h2m2 0h3m1 0h1m1 0h1m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m1 0h1m2 0h1m2 0h1m1 0h2m-22 1h1m1 0h5m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h5m-31 1h2m2 0h1m2 0h1m2 0h2m4 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m2 0h2m1 0h1m1 0h1m1 0h3m2 0h2m3 0h2m2 0h2m2 0h1m1 0h2m-32 1h1m2 0h1m3 0h2m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m3 0h3m1 0h1m-33 1h4m1 0h4m1 0h3m4 0h1m1 0h1m3 0h3m1 0h3m2 0h1m-33 1h2m2 0h2m2 0h1m4 0h4m2 0h1m3 0h2m1 0h1m4 0h2m-29 1h1m1 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h3m2 0h3m-31 1h2m1 0h1m5 0h1m1 0h2m2 0h1m3 0h2m1 0h4m3 0h1m-31 1h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m2 0h1m4 0h1m1 0h2m1 0h2m3 0h1m-32 1h1m1 0h2m5 0h2m2 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m-31 1h2m1 0h3m1 0h1m1 0h1m3 0h1m4 0h3m1 0h1m1 0h3m1 0h2m-30 1h1m1 0h2m3 0h1m1 0h1m2 0h3m2 0h4m2 0h1m1 0h5m-32 1h1m2 0h2m1 0h7m2 0h1m1 0h1m1 0h1m2 0h1m5 0h2m-30 1h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h5m1 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m2 0h7m2 0h2m1 0h1m4 0h1m3 0h2m3 0h1m1 0h1m-32 1h1m1 0h2m1 0h1m2 0h2m2 0h1m2 0h1m3 0h1m1 0h2m1 0h4m1 0h3m-32 1h1m4 0h5m3 0h1m1 0h1m1 0h1m4 0h8m2 0h1m-25 1h1m2 0h2m3 0h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h3m2 0h3m3 0h1m2 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m2 0h1m1 0h2m2 0h1m1 0h5m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m2 0h4m1 0h1m1 0h2m1 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h4m3 0h1m1 0h1m1 0h2m2 0h3m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h3m4 0h2m3 0h1m1 0h1m3 0h2m1 0h1m-30 1h1m5 0h1m2 0h1m1 0h2m1 0h2m5 0h2m2 0h2m1 0h3m-31 1h7m1 0h1m3 0h1m1 0h1m2 0h1m4 0h4m1 0h1m3 0h1"/></g></svg><div class="u"><b>Run it yourself</b><bdi dir="ltr">github.com/MohammadKaleaji/saudi-hr-qa-case-study</bdi></div></div>
+  </div>
+</div>
+</body></html>

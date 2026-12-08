@@ -4,9 +4,9 @@ A small HR system for a Saudi company, tested like a QA engineer would test it o
 
 > **Read this first.** The demo system and its tests were built with AI-assisted tools (Claude Code). All data is fictional. The findings come from real test runs, but they say nothing about any real company's product. The Saudi rules were taken from official ministry summary pages and law-firm summaries. This is not legal advice (see `docs/01-research.md` for sources and what was left out).
 
-**One-page summary:** [Where Saudi HR software breaks: the fifth anniversary](docs/field-note/where-saudi-hr-software-breaks.pdf) (A4 PDF) · [النسخة العربية](docs/field-note/where-saudi-hr-software-breaks-ar.pdf)
+**One-page summary:** [open the page](https://mohammadkaleaji.github.io/saudi-hr-qa-case-study/) · [PDF](https://mohammadkaleaji.github.io/saudi-hr-qa-case-study/field-note/where-saudi-hr-software-breaks.pdf) · [النسخة العربية](https://mohammadkaleaji.github.io/saudi-hr-qa-case-study/ar.html)
 
-<a href="docs/field-note/where-saudi-hr-software-breaks.pdf"><img src="docs/field-note/where-saudi-hr-software-breaks.png" alt="One-page summary: where Saudi HR software breaks, the fifth anniversary" width="430"></a>
+<a href="https://mohammadkaleaji.github.io/saudi-hr-qa-case-study/"><img src="docs/field-note/where-saudi-hr-software-breaks.png" alt="One-page summary: where Saudi HR software breaks, the fifth anniversary" width="430"></a>
 
 ## Results at a glance
 

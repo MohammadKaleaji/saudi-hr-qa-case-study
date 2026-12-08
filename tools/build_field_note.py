@@ -9,8 +9,9 @@ Both languages share the same measured numbers; only the words differ.
 
 Run from the project folder:  python tools/build_field_note.py
 Needs: pip install segno playwright   (Microsoft Edge is used for printing)
-Output: docs/field-note/where-saudi-hr-software-breaks.{html,pdf,png}      (English)
+Output: docs/field-note/where-saudi-hr-software-breaks.{html,pdf,png}      (English, print version)
         docs/field-note/where-saudi-hr-software-breaks-ar.{html,pdf,png}   (Arabic, right-to-left)
+        docs/index.html and docs/ar.html                                   (web versions for GitHub Pages)
 """
 import json
 import subprocess
@@ -404,12 +405,49 @@ def page_html(w):
 </body></html>"""
 
 
+
+# ----------------------------------------------------------------------------- web versions (GitHub Pages)
+_user, _repo = REPO_URL.rstrip("/").split("/")[-2:]
+PAGES_BASE = f"https://{_user.lower()}.github.io/{_repo}"
+WEB_CSS = """
+@media screen { html, body { background: #e9e8e2; } .page { margin: 0 auto 28px; box-shadow: 0 1px 10px rgba(0,0,0,.2); }
+  .bar { width: 210mm; margin: 0 auto; padding: 12px 2px; display: flex; justify-content: space-between; align-items: center;
+         font-size: 14px; } .bar a { color: #1c5cab; font-weight: 700; text-decoration: none; } .bar a:hover { text-decoration: underline; } }
+@media print { .bar { display: none; } }
+"""
+WEB = {
+    "en": dict(file="index.html", pdf="field-note/where-saudi-hr-software-breaks.pdf", png="where-saudi-hr-software-breaks.png",
+               other="ar.html", other_label="العربية", pdf_label="Download PDF",
+               desc="A one-page test map: three Saudi payroll rules change on an employee's fifth anniversary, and what failed "
+                    "when a small HR system was tested against them."),
+    "ar": dict(file="ar.html", pdf="field-note/where-saudi-hr-software-breaks-ar.pdf", png="where-saudi-hr-software-breaks-ar.png",
+               other="index.html", other_label="English", pdf_label="تنزيل PDF",
+               desc="خريطة اختبار من صفحة واحدة: ثلاث قواعد للرواتب تتغير عند الذكرى الخامسة للموظف، وما فشل عند اختبار "
+                    "نظام موارد بشرية صغير عليها."),
+}
+
+
+def web_html(lang):
+    w, c = words(lang), WEB[lang]
+    h = page_html(w)
+    # A phone shows the A4 page scaled to fit, instead of a sideways scroll.
+    h = h.replace('content="width=device-width, initial-scale=1"', 'content="width=794"')
+    og = (f'<meta name="description" content="{c["desc"]}"><meta property="og:type" content="article">'
+          f'<meta property="og:title" content="{w["title"]}"><meta property="og:description" content="{c["desc"]}">'
+          f'<meta property="og:image" content="{PAGES_BASE}/field-note/{c["png"]}"><meta name="twitter:card" content="summary_large_image">')
+    bar = (f'<div class="bar"><a href="{c["pdf"]}">{c["pdf_label"]}</a><a href="{c["other"]}" lang="{"en" if lang == "ar" else "ar"}">'
+           f'{c["other_label"]}</a></div>')
+    h = h.replace("</style></head><body>", WEB_CSS + "</style>" + og + "</head><body>" + bar)
+    (ROOT / "docs" / c["file"]).write_text(h, encoding="utf-8")
+
+
 # ----------------------------------------------------------------------------- print both
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="msedge", headless=True)
     for lang, stem in (("en", NAME), ("ar", NAME + "-ar")):
         (OUT / f"{stem}.html").write_text(page_html(words(lang)), encoding="utf-8")
-        page = browser.new_page(viewport={"width": 794, "height": 1123})
+        web_html(lang)
+        page = browser.new_page(viewport={"width": 794, "height": 1123}, device_scale_factor=2)
         page.goto((OUT / f"{stem}.html").as_uri())
         page.wait_for_timeout(300)
         page.pdf(path=str(OUT / f"{stem}.pdf"), format="A4", print_background=True,
