@@ -4,6 +4,8 @@ A small HR system for a Saudi company, tested like a QA engineer would test it o
 
 > **Read this first.** The demo system and its tests were built with AI-assisted tools (Claude Code). All data is fictional. The findings come from real test runs, but they say nothing about any real company's product. The Saudi rules were taken from official ministry summary pages and law-firm summaries. This is not legal advice (see `docs/01-research.md` for sources and what was left out).
 
+**One-page summary:** [Where Saudi HR software breaks: the fifth anniversary](docs/field-note/where-saudi-hr-software-breaks.pdf) (A4 PDF).
+
 ## Results at a glance
 
 | | Original build (v1.0) | Fixed build (v1.1) |
@@ -66,7 +68,7 @@ The fix history is in `git log`: each fix commit lists the defects it closes in 
 
 ## How the numbers are produced
 
-`tools/build_reports.py` builds the test-case list, defect log and summary from `results/*.json` and `docs/defects.json`, so no figure is typed by hand.
+`tools/build_reports.py` builds the test-case list, defect log and summary from `results/*.json` and `docs/defects.json`, so no figure is typed by hand. `tools/build_field_note.py` builds the one-page summary; its chart is drawn from `app/rules.py` and checked against it.
 
 ## Known limits
 
